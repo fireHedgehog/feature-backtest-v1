@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>������������������������������������������</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+<style>body{max-width:920px;margin:48px auto;padding:0 28px;font-family:system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.85;color:#243246;background:#fff}h1{font-size:2em;line-height:1.3;color:#142c46}h2{margin-top:2.6em;padding-bottom:.35em;border-bottom:2px solid #d5e1e8;color:#173b55}h3{color:#176b72;margin-top:1.8em}table{width:100%;border-collapse:collapse;margin:1em 0 1.5em;font-size:.94em}th,td{padding:9px 12px;border:1px solid #dbe3e9;text-align:left;vertical-align:top}th{background:#183b55;color:white}tbody tr:nth-child(even){background:#f3f7f9}pre{background:#f1f5f8;border:1px solid #dbe3e9;padding:18px;overflow:auto;line-height:1.5}blockquote{border-left:4px solid #16757c;background:#f1f7f7;padding:10px 18px;margin:1em 0}#TOC{background:#f3f7f9;padding:18px 25px}a{color:#176b72} @media print{body{max-width:none;margin:0;font-size:11pt}tr,pre{break-inside:avoid}h2,h3{break-after:avoid}}</style></head>
+<body>
+<header id="title-block-header">
+<h1 class="title">������������������������������������������</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#股指期货日内价格行为交易手册"
+id="toc-股指期货日内价格行为交易手册">股指期货日内价格行为交易手册</a>
+<ul>
+<li><a href="#目录" id="toc-目录">目录</a></li>
+<li><a href="#l1l6-系统架构" id="toc-l1l6-系统架构">1. L1–L6
+系统架构</a>
+<ul>
+<li><a href="#l1-instrument-session品种与时段"
+id="toc-l1-instrument-session品种与时段">L1 — Instrument &amp;
+Session｜品种与时段</a></li>
+<li><a href="#l2-market-regime市场状态"
+id="toc-l2-market-regime市场状态">L2 — Market Regime｜市场状态</a></li>
+<li><a href="#l3-setup交易机会" id="toc-l3-setup交易机会">L3 —
+Setup｜交易机会</a></li>
+<li><a href="#l4-execution订单执行" id="toc-l4-execution订单执行">L4 —
+Execution｜订单执行</a></li>
+<li><a href="#l5-risk-management风险管理"
+id="toc-l5-risk-management风险管理">L5 — Risk
+Management｜风险管理</a></li>
+<li><a href="#l6-review-statistics复盘与统计"
+id="toc-l6-review-statistics复盘与统计">L6 — Review &amp;
+Statistics｜复盘与统计</a></li>
+</ul></li>
+<li><a href="#八个主观判断的量化定义" id="toc-八个主观判断的量化定义">2.
+八个主观判断的量化定义</a>
+<ul>
+<li><a href="#h4-关键位置哪些前高前低才重要"
+id="toc-h4-关键位置哪些前高前低才重要">01｜H4
+关键位置：哪些前高前低才重要？</a></li>
+<li><a href="#m15-明确拒绝一根长影线还是多次拒绝"
+id="toc-m15-明确拒绝一根长影线还是多次拒绝">02｜M15
+明确拒绝：一根长影线还是多次拒绝？</a></li>
+<li><a href="#明确箱体最少几次边界测试"
+id="toc-明确箱体最少几次边界测试">03｜明确箱体：最少几次边界测试？</a></li>
+<li><a href="#有效突破一次还是连续收盘"
+id="toc-有效突破一次还是连续收盘">04｜有效突破：一次还是连续收盘？</a></li>
+<li><a href="#大单边健康趋势还是末端加速"
+id="toc-大单边健康趋势还是末端加速">05｜大单边：健康趋势还是末端加速？</a></li>
+<li><a href="#m5-明确信号怎样定义-pin-bar"
+id="toc-m5-明确信号怎样定义-pin-bar">06｜M5 明确信号：怎样定义 Pin
+Bar？</a></li>
+<li><a href="#回踩成功允许深入多少"
+id="toc-回踩成功允许深入多少">07｜回踩成功：允许深入多少？</a></li>
+<li><a href="#顺势入场收盘直接入场还是突破信号k"
+id="toc-顺势入场收盘直接入场还是突破信号k">08｜顺势入场：收盘直接入场还是突破信号K？</a></li>
+</ul></li>
+<li><a href="#止盈与退出规则" id="toc-止盈与退出规则">3.
+止盈与退出规则</a></li>
+<li><a href="#流动性过滤器" id="toc-流动性过滤器">4.
+流动性过滤器</a></li>
+<li><a href="#完整交易决策流程" id="toc-完整交易决策流程">5.
+完整交易决策流程</a></li>
+<li><a href="#v0.1-参数总表" id="toc-v0.1-参数总表">6. V0.1
+参数总表</a></li>
+<li><a href="#潜在缺陷与验证规范" id="toc-潜在缺陷与验证规范">7.
+潜在缺陷与验证规范</a></li>
+<li><a href="#核心交易哲学与执行清单" id="toc-核心交易哲学与执行清单">8.
+核心交易哲学与执行清单</a>
+<ul>
+<li><a href="#下单前清单" id="toc-下单前清单">下单前清单</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="股指期货日内价格行为交易手册">股指期货日内价格行为交易手册</h1>
+<p><strong>Price Action Intraday Trading System · V0.1</strong></p>
+<p>研究版 | 2026-11-27 | 适用于模拟交易、历史回放及规则迭代</p>
+<blockquote>
+<p>H4 提供位置，M15 提供证据，M5 提供执行信号。</p>
+</blockquote>
+<p>本系统不预测涨跌，而是筛选交易环境、识别市场状态、等待确认、控制风险，并验证扣除成本后的统计优势（Edge）。所有数值均为未经回测的初始研究参数，不是市场公认的最优规则，也不构成盈利保证。</p>
+<h2 id="目录">目录</h2>
+<ol type="1">
+<li>L1–L6 系统架构</li>
+<li>八个主观判断的量化定义</li>
+<li>止盈与退出规则</li>
+<li>流动性过滤器</li>
+<li>完整决策流程</li>
+<li>V0.1 参数总表</li>
+<li>潜在缺陷与验证规范</li>
+<li>核心交易哲学与执行清单</li>
+</ol>
+<h2 id="l1l6-系统架构">1. L1–L6 系统架构</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>层级</th>
+<th>模块</th>
+<th>核心问题</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>L1</td>
+<td>Instrument &amp; Session</td>
+<td>什么市场、什么时间可以交易？</td>
+<td>允许 / 禁止</td>
+</tr>
+<tr class="even">
+<td>L2</td>
+<td>Market Regime</td>
+<td>市场处于什么状态？</td>
+<td>趋势 / 箱体 / 未分类</td>
+</tr>
+<tr class="odd">
+<td>L3</td>
+<td>Setup</td>
+<td>是否出现符合规则的机会？</td>
+<td>候选交易</td>
+</tr>
+<tr class="even">
+<td>L4</td>
+<td>Execution</td>
+<td>如何入场、止损和止盈？</td>
+<td>可执行订单</td>
+</tr>
+<tr class="odd">
+<td>L5</td>
+<td>Risk Management</td>
+<td>风险是否符合预算？</td>
+<td>风险审批</td>
+</tr>
+<tr class="even">
+<td>L6</td>
+<td>Review &amp; Statistics</td>
+<td>是否有净统计优势？</td>
+<td>保留 / 修改 / 淘汰</td>
+</tr>
+</tbody>
+</table>
+<p>任何一层不满足条件，就不执行交易。L4 先规划订单，L5
+必须在实际下单之前审批风险。</p>
+<h3 id="l1-instrument-session品种与时段">L1 — Instrument &amp;
+Session｜品种与时段</h3>
+<table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>资产类别</td>
+<td>只做股指期货；候选指数 ES、NQ、DAX、Nikkei 225、HSI 等</td>
+</tr>
+<tr class="even">
+<td>合约</td>
+<td>优先微型合约；全账户同时最多一手</td>
+</tr>
+<tr class="odd">
+<td>时段</td>
+<td>只做指数所属现货市场的正常交易时段</td>
+</tr>
+<tr class="even">
+<td>开盘</td>
+<td>现货开盘后前15分钟不交易</td>
+</tr>
+<tr class="odd">
+<td>尾盘</td>
+<td>收盘前30分钟停止交易并提前平仓</td>
+</tr>
+<tr class="even">
+<td>午间休市</td>
+<td>避开休市与重新开盘的初始波动</td>
+</tr>
+<tr class="odd">
+<td>流动性</td>
+<td>拒绝流动性真空</td>
+</tr>
+<tr class="even">
+<td>节假日</td>
+<td>不交易异常缩短的交易日</td>
+</tr>
+<tr class="odd">
+<td>数据事件</td>
+<td>避开预定重大经济数据发布窗口</td>
+</tr>
+<tr class="even">
+<td>持仓</td>
+<td>只做日内，不隔夜、不加仓、不补仓</td>
+</tr>
+</tbody>
+</table>
+<p>亚洲时段的 ES、NQ 即使出现漂亮形态也排除；欧洲时段的 ES、NQ
+暂时同样排除，未来可独立研究。这不是证明它们没有
+Edge，而是减少变量。所有交易时段应按照交易所当地日历映射为美东时间（ET），考虑夏令时与节假日。</p>
+<h3 id="l2-market-regime市场状态">L2 — Market Regime｜市场状态</h3>
+<table>
+<thead>
+<tr class="header">
+<th>周期</th>
+<th>职责</th>
+<th>不承担的职责</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H4（4小时）</td>
+<td>标记历史关键位置</td>
+<td>不直接发出买卖信号</td>
+</tr>
+<tr class="even">
+<td>M15（15分钟）</td>
+<td>判断关键位置的接受与拒绝</td>
+<td>不直接执行交易</td>
+</tr>
+<tr class="odd">
+<td>M5（5分钟）</td>
+<td>寻找价格行为及入场信号</td>
+<td>不独立定义整体状态</td>
+</tr>
+<tr class="even">
+<td>M1（1分钟）</td>
+<td>禁止使用</td>
+<td>不参与任何交易决策</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>Regime</th>
+<th>定义</th>
+<th>允许交易</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bull Trend</td>
+<td>上升趋势</td>
+<td>回踩做多</td>
+</tr>
+<tr class="even">
+<td>Bear Trend</td>
+<td>下降趋势</td>
+<td>反抽做空</td>
+</tr>
+<tr class="odd">
+<td>Range</td>
+<td>明确箱体</td>
+<td>高空低多</td>
+</tr>
+<tr class="even">
+<td>Unclassified</td>
+<td>无序或无法确认</td>
+<td>不交易</td>
+</tr>
+</tbody>
+</table>
+<p>默认状态为 Unclassified。不强迫市场必须属于趋势或箱体。</p>
+<h3 id="l3-setup交易机会">L3 — Setup｜交易机会</h3>
+<table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>Range Rejection（箱体边缘拒绝）</th>
+<th>Trend Pullback（趋势回踩）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>市场状态</td>
+<td>Range</td>
+<td>Bull / Bear Trend</td>
+</tr>
+<tr class="even">
+<td>交易位置</td>
+<td>箱体上下沿</td>
+<td>突破位置或顺势结构附近</td>
+</tr>
+<tr class="odd">
+<td>入场依据</td>
+<td>M5 价格拒绝</td>
+<td>M5 顺势结构恢复</td>
+</tr>
+<tr class="even">
+<td>核心逻辑</td>
+<td>市场拒绝离开平衡区</td>
+<td>市场接受新价格区间</td>
+</tr>
+<tr class="odd">
+<td>禁止行为</td>
+<td>箱体中间交易</td>
+<td>追涨杀跌</td>
+</tr>
+<tr class="even">
+<td>失效条件</td>
+<td>箱体有效突破</td>
+<td>回踩破坏趋势结构</td>
+</tr>
+</tbody>
+</table>
+<p>失败突破归入 Range Rejection 的信号，不独立建立第三套策略。</p>
+<h3 id="l4-execution订单执行">L4 — Execution｜订单执行</h3>
+<table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>K线确认</td>
+<td>必须等待 M5 收盘；禁止抢跑</td>
+</tr>
+<tr class="even">
+<td>入场</td>
+<td>使用预先定义的信号触发方式</td>
+</tr>
+<tr class="odd">
+<td>止损</td>
+<td>放在价格结构失效位置；实时执行，不等收盘</td>
+</tr>
+<tr class="even">
+<td>止损移动</td>
+<td>禁止扩大原始止损</td>
+</tr>
+<tr class="odd">
+<td>止盈</td>
+<td>入场前确定</td>
+</tr>
+<tr class="even">
+<td>信号过期</td>
+<td>未在规定时间触发则取消</td>
+</tr>
+<tr class="odd">
+<td>错过交易</td>
+<td>不追单，不切换到 M1 寻找补充证据</td>
+</tr>
+</tbody>
+</table>
+<h3 id="l5-risk-management风险管理">L5 — Risk Management｜风险管理</h3>
+<table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>V0.1 候选规则</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>单笔风险</td>
+<td>账户权益的0.5%以内，含预估成本</td>
+</tr>
+<tr class="even">
+<td>单日最大亏损</td>
+<td>账户权益的1%</td>
+</tr>
+<tr class="odd">
+<td>最低计划盈亏比</td>
+<td>1.5R</td>
+</tr>
+<tr class="even">
+<td>最大持仓</td>
+<td>一手微型合约</td>
+</tr>
+<tr class="odd">
+<td>连续亏损</td>
+<td>连续两笔亏损后结束当日交易</td>
+</tr>
+<tr class="even">
+<td>补仓 / 扩大止损 / 隔夜</td>
+<td>禁止</td>
+</tr>
+<tr class="odd">
+<td>无合格机会</td>
+<td>当天零交易</td>
+</tr>
+</tbody>
+</table>
+<p>固定一手不代表固定风险。如果最小合约的一手风险超过预算，放弃交易；不得为了满足预算将止损放在不合理的位置。止损单可能滑点，实际亏损可能超过预算。</p>
+<h3 id="l6-review-statistics复盘与统计">L6 — Review &amp;
+Statistics｜复盘与统计</h3>
+<table>
+<thead>
+<tr class="header">
+<th>指标</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Number of Trades</td>
+<td>样本数量</td>
+</tr>
+<tr class="even">
+<td>Win Rate</td>
+<td>胜率</td>
+</tr>
+<tr class="odd">
+<td>Average Win / Loss</td>
+<td>平均盈利 / 亏损</td>
+</tr>
+<tr class="even">
+<td>Expectancy</td>
+<td>单笔净期望收益</td>
+</tr>
+<tr class="odd">
+<td>Profit Factor</td>
+<td>总盈利与总亏损之比</td>
+</tr>
+<tr class="even">
+<td>Maximum Drawdown</td>
+<td>最大回撤</td>
+</tr>
+<tr class="odd">
+<td>MAE / MFE</td>
+<td>持仓期间最大不利 / 有利价格变动</td>
+</tr>
+<tr class="even">
+<td>Slippage</td>
+<td>实际成交与预期成交的差异</td>
+</tr>
+<tr class="odd">
+<td>Rule Compliance</td>
+<td>规则执行率</td>
+</tr>
+</tbody>
+</table>
+<p>箱体、趋势回踩以及不同指数分别统计。每种 Setup
+先收集100笔模拟或历史回放交易作为初筛，再进行样本外验证。100笔不足以证明长期稳定盈利。净期望可直接用全部交易扣费后的净损益之和除以交易笔数计算。</p>
+<h2 id="八个主观判断的量化定义">2. 八个主观判断的量化定义</h2>
+<p>ATR(14)
+仅用于衡量价格移动距离、波动和过滤条件，不作为多空方向指标。若坚持裸K线，可另行使用最近14根K线真实波幅的简单平均，但应明确它与
+Wilder 平滑 ATR 并不完全相同，不混用两者。以下参数均须验证。</p>
+<h3 id="h4-关键位置哪些前高前低才重要">01｜H4
+关键位置：哪些前高前低才重要？</h3>
+<p>采用已确认的 5-Bar
+Pivot：中间K线最高价严格高于左右各两根K线最高价，构成 Swing High；Swing
+Low 镜像处理。</p>
+<pre class="text"><code>             H3 ★
+              /\
+       H2    /  \    H4
+        /\  /    \  /\
+   H1  /  \/      \/  \  H5</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>关键位置</th>
+<th>标记对象</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Previous Day High / Low</td>
+<td>上一正常交易日最高 / 最低点</td>
+</tr>
+<tr class="even">
+<td>H4 Swing High / Low</td>
+<td>最近已确认的重要摆动高 / 低点</td>
+</tr>
+<tr class="odd">
+<td>Historical Range High / Low</td>
+<td>历史盘整上 / 下沿</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>H4
+回溯最近30根已完成K线；优先标记当前价格上方最近两个、下方最近两个关键位置。</li>
+<li>Pivot 必须等右侧两根K线完成才确认，避免前视偏差（Look-ahead
+Bias）。</li>
+<li>相邻位置过近时合并为区域；开盘前完成标记，不能事后画线证明交易合理。</li>
+<li>H4 只告诉我们哪些位置值得观察，不预测方向。</li>
+</ul>
+<h3 id="m15-明确拒绝一根长影线还是多次拒绝">02｜M15
+明确拒绝：一根长影线还是多次拒绝？</h3>
+<p>区分单次价格拒绝和市场状态确认。以向上拒绝为例，向下拒绝完全镜像。</p>
+<table>
+<thead>
+<tr class="header">
+<th>条件</th>
+<th>向上拒绝</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>位置</td>
+<td>触及或短暂穿越 H4 阻力区域</td>
+</tr>
+<tr class="even">
+<td>上影线</td>
+<td>占整根K线振幅至少50%</td>
+</tr>
+<tr class="odd">
+<td>收盘位置</td>
+<td>位于振幅下方1/3</td>
+</tr>
+<tr class="even">
+<td>收盘价格</td>
+<td>回到阻力区域下方</td>
+</tr>
+<tr class="odd">
+<td>后续行为</td>
+<td>下一根 M15 未收盘突破该区域</td>
+</tr>
+</tbody>
+</table>
+<p>设 H、L、O、C 分别为最高、最低、开盘、收盘价。要求 H−L &gt;
+0，且：</p>
+<ul>
+<li>上影线比例 = [H − max(O, C)] / (H − L) ≥ 0.5。</li>
+<li>收盘位置 = (C − L) / (H − L) ≤ 1/3。</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>观察结果</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>一次上方 / 下方拒绝</td>
+<td>潜在阻力 / 支撑</td>
+</tr>
+<tr class="even">
+<td>多次双向拒绝</td>
+<td>可能形成箱体</td>
+</tr>
+<tr class="odd">
+<td>单方向持续拒绝</td>
+<td>可能仍然处于趋势</td>
+</tr>
+<tr class="even">
+<td>突破后持续接受</td>
+<td>原关键位置可能失效</td>
+</tr>
+</tbody>
+</table>
+<p>一次拒绝不能定义箱体。后续K线尚未结束前，不得提前认定拒绝已经确认。</p>
+<h3 id="明确箱体最少几次边界测试">03｜明确箱体：最少几次边界测试？</h3>
+<p>采用 2+2 Touch Rule（上下沿各两次有效测试）。</p>
+<pre class="text"><code>Range High ─────●────────────●────────
+               / \          / \
+              /   \        /   \
+Range Low  ────────●────────────●────
+             上拒绝 下拒绝 上拒绝 下拒绝</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>条件</th>
+<th>初始参数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>上沿 / 下沿</td>
+<td>各至少两次有效拒绝</td>
+</tr>
+<tr class="even">
+<td>时间跨度</td>
+<td>至少8根 M15，即2小时</td>
+</tr>
+<tr class="odd">
+<td>边界容差</td>
+<td>0.25倍 M15 ATR</td>
+</tr>
+<tr class="even">
+<td>独立测试</td>
+<td>两次同侧测试之间明显离开该区域</td>
+</tr>
+<tr class="odd">
+<td>箱体宽度</td>
+<td>至少2倍 M15 ATR，且满足盈亏比</td>
+</tr>
+<tr class="even">
+<td>箱体失效</td>
+<td>M15 收盘突破外侧边界，暂停箱体交易</td>
+</tr>
+</tbody>
+</table>
+<p>边界是区域而非精确到一个 Tick 的线。箱体确认时记录 ATR
+与边界，不随持仓扩大。</p>
+<pre class="text"><code>100% ┌────────────────────┐
+     │ Short Zone 做空区  │
+ 80% ├────────────────────┤
+     │                    │
+ 50% │ NO TRADE 中轴      │
+     │                    │
+ 20% ├────────────────────┤
+     │ Long Zone 做多区   │
+  0% └────────────────────┘</code></pre>
+<p>上方20%寻找做空信号，下方20%寻找做多信号，中间60%不交易。进入区域不等于入场，必须测试对应边界并形成
+M5 拒绝信号。交易已形成的箱体，而非预测箱体即将形成。</p>
+<h3 id="有效突破一次还是连续收盘">04｜有效突破：一次还是连续收盘？</h3>
+<p>采用 Breakout + Acceptance（突破与接受）。</p>
+<table>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Attempt</td>
+<td>影线穿越 H4 关键位置</td>
+</tr>
+<tr class="even">
+<td>Breakout</td>
+<td>M15 收盘突破关键区域</td>
+</tr>
+<tr class="odd">
+<td>Acceptance</td>
+<td>后续价格继续停留于区域之外</td>
+</tr>
+<tr class="even">
+<td>Continuation</td>
+<td>形成顺势市场结构</td>
+</tr>
+<tr class="odd">
+<td>Failed Breakout</td>
+<td>突破后重新收回原价格区域</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="header">
+<th>向上突破条件</th>
+<th>初始参数（向下镜像）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>突破距离</td>
+<td>收盘超过区域上沿至少0.1倍 M15 ATR</td>
+</tr>
+<tr class="even">
+<td>实体</td>
+<td>至少占该K线振幅50%</td>
+</tr>
+<tr class="odd">
+<td>收盘位置</td>
+<td>位于振幅上方25%</td>
+</tr>
+<tr class="even">
+<td>接受确认</td>
+<td>连续两根 M15 收盘位于区域上方</td>
+</tr>
+<tr class="odd">
+<td>结构确认</td>
+<td>随后形成已确认的 HH 和 HL</td>
+</tr>
+</tbody>
+</table>
+<p>两根收盘突破只说明暂时接受新价格；HH + HL
+才提供趋势结构证据。若迅速返回原区域，撤销突破判断，重新观察。突破是事件，趋势是结构。</p>
+<h3
+id="大单边健康趋势还是末端加速">05｜大单边：健康趋势还是末端加速？</h3>
+<pre class="text"><code>健康上升趋势                    过度扩张
+                 HH3                  /
+          HH2   /                    /
+  HH1    /  \  /                    /
+ /  \   /   HL2                  __/
+/   HL1                      ___/</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>特征</th>
+<th>健康趋势</th>
+<th>潜在末端加速</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>高低点</td>
+<td>HH+HL 或 LH+LL</td>
+<td>快速创新高 / 新低</td>
+</tr>
+<tr class="even">
+<td>回踩</td>
+<td>相对有序</td>
+<td>缺少充分回踩</td>
+</tr>
+<tr class="odd">
+<td>K线振幅</td>
+<td>相对稳定</td>
+<td>急剧扩大</td>
+</tr>
+<tr class="even">
+<td>入场位置</td>
+<td>接近有效结构</td>
+<td>远离结构</td>
+</tr>
+<tr class="odd">
+<td>止损距离</td>
+<td>相对可控</td>
+<td>可能明显扩大</td>
+</tr>
+<tr class="even">
+<td>操作</td>
+<td>等待回踩</td>
+<td>不追单</td>
+</tr>
+</tbody>
+</table>
+<p>V0.1 趋势确认规则：已经突破 H4 区域并获得 M15 接受；M15
+至少形成两组连续抬高的摆动高低点（下跌镜像）；M15 Swing
+采用左右各一根K线确认的 3-Bar Pivot；最近关键 HL / LH 未失效。</p>
+<p>如果最近三根 M15 的真实波幅均超过此前 ATR
+的1.5倍，暂停追单；若价格距离最近有效回踩结构超过2倍 M15
+ATR，等待新结构。我们不能实时确定趋势末端，但能判断是否远离合理的风险控制位置。</p>
+<h3 id="m5-明确信号怎样定义-pin-bar">06｜M5 明确信号：怎样定义 Pin
+Bar？</h3>
+<p>只保留三种信号，不学习几十种K线形态。</p>
+<p><strong>Signal A — Pin Bar</strong></p>
+<pre class="text"><code>看多 Pin Bar       看空 Pin Bar
+    │                   │
+  ┌─┴─┐                 │
+  │   │                 │
+  └─┬─┘               ┌─┴─┐
+    │                 │   │
+    │                 └─┬─┘
+    │                   │</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>条件</th>
+<th>初始参数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>主影线</td>
+<td>至少占振幅60%</td>
+</tr>
+<tr class="even">
+<td>主影线 / 实体</td>
+<td>至少2:1</td>
+</tr>
+<tr class="odd">
+<td>收盘位置</td>
+<td>看多上方25%，看空下方25%</td>
+</tr>
+<tr class="even">
+<td>对侧影线</td>
+<td>不超过振幅20%</td>
+</tr>
+<tr class="odd">
+<td>K线振幅</td>
+<td>不超过2倍 M5 ATR</td>
+</tr>
+<tr class="even">
+<td>位置</td>
+<td>预先定义的交易区域</td>
+</tr>
+<tr class="odd">
+<td>确认</td>
+<td>等待 M5 收盘</td>
+</tr>
+</tbody>
+</table>
+<p>颜色不是核心条件，价格拒绝方向与收盘位置才是。零实体K线的比例判断宜采用主影线
+≥ 2 × 实体，而不是除以零。</p>
+<p><strong>Signal B — Failed Breakout（失败突破）</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>条件</th>
+<th>看多信号（看空镜像）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>测试</td>
+<td>M5 短暂跌破预定义支撑区域</td>
+</tr>
+<tr class="even">
+<td>拒绝</td>
+<td>M5 收盘重新回到区域上方</td>
+</tr>
+<tr class="odd">
+<td>收盘位置</td>
+<td>振幅上方1/3</td>
+</tr>
+<tr class="even">
+<td>环境</td>
+<td>M15 箱体或上升趋势</td>
+</tr>
+<tr class="odd">
+<td>失效</td>
+<td>再次跌破信号低点并触发预设保护性止损</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Signal C — Micro Structure Break（局部结构突破）</strong></p>
+<p>M15 上升趋势中的 M5 回踩形成局部下降结构；M5 收盘突破最近已确认的局部
+Lower High，才认为回踩可能结束。做空镜像处理，不要求出现 Pin Bar。</p>
+<table>
+<thead>
+<tr class="header">
+<th>信号</th>
+<th>箱体策略</th>
+<th>趋势回踩策略</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pin Bar</td>
+<td>允许</td>
+<td>辅助</td>
+</tr>
+<tr class="even">
+<td>Failed Breakout</td>
+<td>允许</td>
+<td>辅助</td>
+</tr>
+<tr class="odd">
+<td>Micro Structure Break</td>
+<td>初期不使用</td>
+<td>主要确认</td>
+</tr>
+</tbody>
+</table>
+<p>信号必须依附 L2 市场状态与 L3 交易位置。</p>
+<h3 id="回踩成功允许深入多少">07｜回踩成功：允许深入多少？</h3>
+<p>优先使用市场结构，而不是机械依赖 Fibonacci。</p>
+<pre class="text"><code>                   HH ●
+                     / \
+                    /   \  回踩
+H4 原阻力 ─────────/─────\──────
+                  /
+前一 HL ────────●──────────────</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>条件</th>
+<th>初始规则（上升趋势；下跌镜像）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>位置</td>
+<td>已突破 H4 区域或最近 M15 顺势支撑</td>
+</tr>
+<tr class="even">
+<td>最低回撤</td>
+<td>前一段已确认推动浪的20%</td>
+</tr>
+<tr class="odd">
+<td>最大回撤</td>
+<td>前一段已确认推动浪的60%</td>
+</tr>
+<tr class="even">
+<td>趋势结构</td>
+<td>不得跌破最近确认的 M15 HL</td>
+</tr>
+<tr class="odd">
+<td>接受</td>
+<td>不得出现 M15 收盘重新跌入原 H4 区域</td>
+</tr>
+<tr class="even">
+<td>M5</td>
+<td>顺势 Micro Structure Break</td>
+</tr>
+<tr class="odd">
+<td>入场空间</td>
+<td>满足最低计划盈亏比</td>
+</tr>
+</tbody>
+</table>
+<p>20%–60%只是候选参数。后续比较浅、中、深回踩。结构失效优先于百分比条件；回踩过浅可能仍在扩张，过深可能意味着趋势失效。</p>
+<h3
+id="顺势入场收盘直接入场还是突破信号k">08｜顺势入场：收盘直接入场还是突破信号K？</h3>
+<table>
+<thead>
+<tr class="header">
+<th>方式</th>
+<th>收盘后市价入场</th>
+<th>突破信号K入场</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>时机</td>
+<td>M5 收盘之后</td>
+<td>收盘后等待再次触发</td>
+</tr>
+<tr class="even">
+<td>优点</td>
+<td>较及时</td>
+<td>进一步确认</td>
+</tr>
+<tr class="odd">
+<td>缺点</td>
+<td>可能立即反转</td>
+<td>可能入场偏晚、假突破</td>
+</tr>
+<tr class="even">
+<td>成交风险</td>
+<td>市价滑点</td>
+<td>Stop Order 触发滑点</td>
+</tr>
+<tr class="odd">
+<td>错过机会</td>
+<td>相对较少</td>
+<td>相对较多</td>
+</tr>
+</tbody>
+</table>
+<p>V0.1 统一采用 Signal Close + Stop Entry，不临时切换。</p>
+<pre class="text"><code>Buy Stop ───── 信号最高点 + 1 Tick
+               ┌─────┐
+               │信号K│
+               └──┬──┘
+                  │
+Stop Loss ───── 结构低点外侧</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>看多入场</td>
+<td>信号最高点上方1 Tick</td>
+</tr>
+<tr class="even">
+<td>看空入场</td>
+<td>信号最低点下方1 Tick</td>
+</tr>
+<tr class="odd">
+<td>下单时间</td>
+<td>信号K完成之后</td>
+</tr>
+<tr class="even">
+<td>有效期</td>
+<td>后续两根 M5</td>
+</tr>
+<tr class="odd">
+<td>未触发 / 结构失效 / 风险超预算</td>
+<td>取消订单</td>
+</tr>
+<tr class="even">
+<td>突然跳价</td>
+<td>不追单</td>
+</tr>
+</tbody>
+</table>
+<p>箱体止损位于测试边界与信号极值之外；趋势止损位于回踩结构失效位置。若真正失效点更远，使用该点重新计算风险。Stop
+Order 不保证按触发价成交。</p>
+<h2 id="止盈与退出规则">3. 止盈与退出规则</h2>
+<p>V0.1 不使用复杂移动止损、不分批止盈、不临时改目标。</p>
+<table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>Range Rejection</th>
+<th>Trend Pullback</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>初始止损</td>
+<td>箱体拒绝结构之外</td>
+<td>回踩结构之外</td>
+</tr>
+<tr class="even">
+<td>默认目标</td>
+<td>箱体中轴</td>
+<td>2R</td>
+</tr>
+<tr class="odd">
+<td>目标限制</td>
+<td>中轴至少提供1.5R</td>
+<td>前方阻力留有足够空间</td>
+</tr>
+<tr class="even">
+<td>最低盈亏比</td>
+<td>1.5R</td>
+<td>1.5R</td>
+</tr>
+<tr class="odd">
+<td>提前止盈</td>
+<td>禁止主观提前止盈</td>
+<td>禁止主观提前止盈</td>
+</tr>
+<tr class="even">
+<td>时间退出</td>
+<td>指定时段结束前平仓</td>
+<td>指定时段结束前平仓</td>
+</tr>
+</tbody>
+</table>
+<p>R
+为每笔初始承担的风险。箱体先以中轴为目标，不要求价格穿越整个箱体；以后再单独测试对侧边界、移动止损或保本止损。</p>
+<h2 id="流动性过滤器">4. 流动性过滤器</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>指标</th>
+<th>初始候选条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Trading Session</td>
+<td>指定正常交易时段</td>
+</tr>
+<tr class="even">
+<td>Bid-Ask Spread</td>
+<td>不超过该品种相同时段正常点差的2倍</td>
+</tr>
+<tr class="odd">
+<td>Relative Volume</td>
+<td>最近15分钟成交量 ≥ 过去20个正常交易日相同时段中位数的50%</td>
+</tr>
+<tr class="even">
+<td>Transaction Cost</td>
+<td>预估往返成本不超过初始风险的10%</td>
+</tr>
+<tr class="odd">
+<td>Abnormal Volatility</td>
+<td>异常跳价时暂停</td>
+</tr>
+<tr class="even">
+<td>Scheduled Events</td>
+<td>重大数据公布前后各15分钟不建立新仓</td>
+</tr>
+</tbody>
+</table>
+<p>成交量、点差仅用于判断交易条件，不用于判断方向。低波动不等于低流动性。</p>
+<h2 id="完整交易决策流程">5. 完整交易决策流程</h2>
+<pre class="text"><code>L1 品种、时段、流动性合格？
+  否 → NO TRADE
+  是 ↓
+H4 标记关键位置
+  ↓
+L2 M15 观察接受与拒绝
+  ├─ 无序 / 未分类 → NO TRADE
+  ├─ 双向拒绝 / 箱体 → L3 等待箱体边缘
+  └─ 突破接受 / 趋势 → L3 等待顺势回踩
+                           ↓
+M5 价格拒绝或顺势结构恢复，已收盘？
+  否 → 继续等待
+  是 ↓
+L4 计算入场、止损、止盈
+  ↓
+L5 风险与盈亏比合格？
+  否 → NO TRADE
+  是 → 提交一手条件订单
+          ├─ 未触发 / 失效 → 取消
+          └─ 触发 → 执行预定退出规则
+                           ↓
+L6 记录、复盘、统计</code></pre>
+<h2 id="v0.1-参数总表">6. V0.1 参数总表</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>V0.1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Context / Regime / Execution</td>
+<td>H4 / M15 / M5</td>
+</tr>
+<tr class="even">
+<td>M1 Access</td>
+<td>Disabled</td>
+</tr>
+<tr class="odd">
+<td>H4 Lookback</td>
+<td>30 Bars</td>
+</tr>
+<tr class="even">
+<td>H4 Swing</td>
+<td>5-Bar Pivot</td>
+</tr>
+<tr class="odd">
+<td>M15 / M5 Swing</td>
+<td>3-Bar Pivot</td>
+</tr>
+<tr class="even">
+<td>ATR Period</td>
+<td>14</td>
+</tr>
+<tr class="odd">
+<td>Range Minimum Touches</td>
+<td>2+2</td>
+</tr>
+<tr class="even">
+<td>Range Minimum Duration</td>
+<td>8 M15 Bars</td>
+</tr>
+<tr class="odd">
+<td>Range Minimum Width</td>
+<td>2 ATR</td>
+</tr>
+<tr class="even">
+<td>Range Boundary Tolerance</td>
+<td>0.25 ATR</td>
+</tr>
+<tr class="odd">
+<td>Range Entry Zone</td>
+<td>Outer 20%</td>
+</tr>
+<tr class="even">
+<td>Breakout Distance</td>
+<td>0.1 ATR</td>
+</tr>
+<tr class="odd">
+<td>Acceptance</td>
+<td>2 M15 Closes</td>
+</tr>
+<tr class="even">
+<td>Trend Confirmation</td>
+<td>HH+HL / LH+LL</td>
+</tr>
+<tr class="odd">
+<td>Pullback Depth</td>
+<td>20%–60%</td>
+</tr>
+<tr class="even">
+<td>Pin Bar Wick Ratio</td>
+<td>≥60%</td>
+</tr>
+<tr class="odd">
+<td>Wick-to-Body Ratio</td>
+<td>≥2</td>
+</tr>
+<tr class="even">
+<td>Entry Method</td>
+<td>Signal Breakout</td>
+</tr>
+<tr class="odd">
+<td>Entry Buffer</td>
+<td>1 Tick</td>
+</tr>
+<tr class="even">
+<td>Entry Expiration</td>
+<td>2 M5 Bars</td>
+</tr>
+<tr class="odd">
+<td>Minimum Reward/Risk</td>
+<td>1.5</td>
+</tr>
+<tr class="even">
+<td>Trend Target</td>
+<td>2R</td>
+</tr>
+<tr class="odd">
+<td>Range Target</td>
+<td>Midpoint</td>
+</tr>
+<tr class="even">
+<td>Maximum Position</td>
+<td>1 Micro Contract</td>
+</tr>
+<tr class="odd">
+<td>Maximum Risk per Trade</td>
+<td>0.5%</td>
+</tr>
+<tr class="even">
+<td>Maximum Daily Loss</td>
+<td>1%</td>
+</tr>
+<tr class="odd">
+<td>Consecutive Loss Limit</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Overnight / Averaging Down / Stop Widening</td>
+<td>Disabled</td>
+</tr>
+</tbody>
+</table>
+<h2 id="潜在缺陷与验证规范">7. 潜在缺陷与验证规范</h2>
+<table>
+<thead>
+<tr class="header">
+<th>潜在缺陷</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>确认条件太多</td>
+<td>入场时趋势可能已运行很远</td>
+</tr>
+<tr class="even">
+<td>箱体确认太晚</td>
+<td>第五次测试可能恰好突破</td>
+</tr>
+<tr class="odd">
+<td>H4 与日内尺度错配</td>
+<td>关键位置过远，当天无机会</td>
+</tr>
+<tr class="even">
+<td>固定一手</td>
+<td>不同市场实际风险不一致</td>
+</tr>
+<tr class="odd">
+<td>固定盈亏比</td>
+<td>可能忽略自然价格运行空间</td>
+</tr>
+<tr class="even">
+<td>参数人为设定</td>
+<td>看似精确，未必有经济或统计依据</td>
+</tr>
+<tr class="odd">
+<td>OHLC 回测</td>
+<td>无法确定同一根K内止损、止盈触发顺序</td>
+</tr>
+<tr class="even">
+<td>过拟合</td>
+<td>不断修改参数，最终仅适合历史行情</td>
+</tr>
+<tr class="odd">
+<td>K线构建差异</td>
+<td>平台 H4 起始时间与隔夜数据不同</td>
+</tr>
+</tbody>
+</table>
+<p><strong>数据规范：</strong> H4
+使用完整期货交易时段历史数据并固定K线起始时间；M15/M5
+可包含隔夜历史作为背景，仅在批准时段产生入场信号。独立处理交易所休市、节假日和连续合约换月。回测应使用当时可知的数据，模拟真实手续费、滑点和成交；同根K线触发顺序不明时采用保守假设或更细成交数据，而非把M1加入决策。</p>
+<p><strong>仍待冻结的定义：</strong> H4
+区域合并距离、历史盘整边界识别、独立测试的最小离开距离、推动浪起止点、关键
+HL/LH
+的选取、异常跳价的阈值、重新开盘禁入时长、止损外侧缓冲与重大数据清单。当前并不是可以无歧义直接编程的最终规范。</p>
+<p><strong>验证顺序：</strong> 冻结一版参数 → 历史回放 → 分 Setup
+和品种记录 → 计入成本 → 样本外验证 → 模拟执行 →
+再决定是否值得承担真实资金风险。不要根据单笔盈亏修改规则。</p>
+<h2 id="核心交易哲学与执行清单">8. 核心交易哲学与执行清单</h2>
+<ul>
+<li>L1：只在合适的市场环境中交易。</li>
+<li>L2：让市场证明自己处于什么状态。</li>
+<li>L3：只在有价格位置优势的地方寻找机会。</li>
+<li>L4：等待确认，不抢跑，不追单。</li>
+<li>L5：先确定可以承担多少损失，再考虑盈利。</li>
+<li>L6：只相信可重复、扣除成本后的统计优势。</li>
+</ul>
+<h3 id="下单前清单">下单前清单</h3>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />品种、时段、点差、成交量、事件风险符合规定。</label></li>
+<li><label><input type="checkbox" />H4 关键位置已提前标记；M15
+已确认箱体或趋势。</label></li>
+<li><label><input
+type="checkbox" />价格处于箱体边缘或合格的回踩区域。</label></li>
+<li><label><input type="checkbox" />M5 信号已经收盘；没有查看 M1
+或抢跑。</label></li>
+<li><label><input
+type="checkbox" />入场触发价、结构止损、止盈目标与有效期已确定。</label></li>
+<li><label><input
+type="checkbox" />一手合约风险及当日累计风险符合预算；净成本可接受。</label></li>
+<li><label><input
+type="checkbox" />不加仓、不扩大止损、不追单；按时退出并记录结果。</label></li>
+</ul>
+<p><strong>结论：</strong>
+交易框架负责约束行为，交易策略负责创造收益，统计结果负责判断策略是否值得存在。纪律严格并不等于具有
+Edge；如果 Pin Bar 没有优势、箱体长期亏损或回踩入场太迟，淘汰对应
+Setup，而非推翻整个 L1–L6 框架。</p>
+</body>
+</html>
