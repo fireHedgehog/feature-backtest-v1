@@ -1,0 +1,634 @@
+/* 心灵日志 · 全书通用样式表 (Memoir of the Mind) */
+
+:root {
+  --bg: #faf7f2;
+  --paper: #fffdf9;
+  --ink: #22252a;
+  --muted: #686e77;
+  --accent: #7c2d2d;
+  --navy: #1d3549;
+  --rule: #e4ddd2;
+  --quote-bg: #f4efe6;
+  --sans: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 40px 20px 80px;
+  font-family: var(--serif);
+  font-size: 17.5px;
+  line-height: 2;
+  -webkit-font-smoothing: antialiased;
+}
+
+.book {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 12px 40px rgba(34, 37, 42, 0.05);
+  padding: 56px 64px 72px;
+}
+
+/* 顶部返回与页眉导航 */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 18px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.topbar a {
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.topbar a:hover {
+  color: var(--accent);
+}
+
+/* 封面与标题 */
+.book-header {
+  text-align: center;
+  padding: 12px 0 36px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.book-kicker {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.book-title {
+  margin: 0;
+  font-size: 2.5em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+.book-subtitle {
+  margin: 16px auto 0;
+  max-width: 34em;
+  font-size: 0.96em;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.preface {
+  margin: 0 0 40px;
+  padding: 20px 24px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  color: #3a342e;
+}
+
+.preface p {
+  margin: 0 0 0.7em;
+}
+
+.preface p:last-child {
+  margin-bottom: 0;
+}
+
+/* 总目录 (TOC) 卡片列表 */
+.toc-section-title {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--navy);
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+
+.chapter-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chapter-card {
+  border-top: 1px solid var(--rule);
+  padding: 22px 0;
+}
+
+.chapter-card:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.chapter-card a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.chapter-card-num {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.chapter-card-title {
+  font-size: 1.3em;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.4;
+  transition: color 0.15s ease;
+}
+
+.chapter-card a:hover .chapter-card-title {
+  color: var(--accent);
+}
+
+.chapter-card-desc {
+  margin: 8px 0 6px;
+  font-size: 0.92em;
+  color: #464b53;
+  line-height: 1.75;
+}
+
+.chapter-card-meta {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.chapter-card.upcoming {
+  opacity: 0.62;
+}
+
+/* 章节正文 */
+.chapter-label {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+h1.chapter-title {
+  margin: 0 0 10px;
+  font-size: 1.85em;
+  color: var(--navy);
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.chapter-meta {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 30px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.epigraph {
+  margin: 0 0 34px;
+  padding: 16px 22px;
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  color: #3a342e;
+  font-style: italic;
+}
+
+h2.section-title {
+  margin: 2.4em 0 0.85em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.28em;
+  color: var(--navy);
+  letter-spacing: 0.02em;
+  font-weight: 700;
+}
+
+h3.subsection-title {
+  margin: 1.6em 0 0.6em;
+  font-size: 1.06em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.1em 0 1.6em;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+th,
+td {
+  padding: 9px 12px;
+  border: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--navy);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background: #f8f5ee;
+}
+
+ul.clean-list {
+  margin: 0.6em 0 1.3em;
+  padding-left: 1.5em;
+}
+
+ul.clean-list li {
+  margin-bottom: 0.45em;
+}
+
+.flowchart-wrap {
+  margin: 1.4em 0 1.8em;
+  padding: 16px;
+  background: #fcfaf5;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.chapter-toc {
+  margin: 0 0 32px;
+  padding: 16px 22px;
+  background: #fcfaf5;
+  border: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.85;
+}
+
+.chapter-toc-title {
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+  letter-spacing: 0.08em;
+}
+
+.chapter-toc ol {
+  margin: 0;
+  padding-left: 1.4em;
+  columns: 2;
+  column-gap: 28px;
+}
+
+@media (max-width: 680px) {
+  .chapter-toc ol {
+    columns: 1;
+  }
+}
+
+.chapter-toc a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.chapter-toc a:hover {
+  color: var(--accent);
+}
+
+p {
+  margin: 0 0 1.25em;
+  text-align: justify;
+}
+
+.lead::first-letter {
+  float: left;
+  font-size: 3.1em;
+  line-height: 0.95;
+  padding: 4px 10px 0 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+blockquote.reflection {
+  margin: 1.8em 0;
+  padding: 18px 24px;
+  background: var(--quote-bg);
+  border-left: 4px solid var(--navy);
+  color: var(--navy);
+  font-weight: 600;
+  line-height: 1.9;
+}
+
+blockquote.reflection p {
+  margin: 0;
+}
+
+.mirror-box {
+  margin: 1.5em 0 1.8em;
+  padding: 18px 24px;
+  border: 1px solid var(--rule);
+  background: #fcfaf5;
+  font-size: 0.94em;
+}
+
+.mirror-box-title {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.mirror-box ul {
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+.mirror-box li {
+  margin-bottom: 0.55em;
+}
+
+.mirror-box li:last-child {
+  margin-bottom: 0;
+}
+
+.oath {
+  margin: 2.2em 0 1.6em;
+  padding: 24px 28px;
+  border-top: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  background: #faf6ee;
+  text-align: center;
+}
+
+.oath p {
+  text-align: center;
+  margin: 0.45em 0;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.divider {
+  text-align: center;
+  color: var(--muted);
+  letter-spacing: 0.6em;
+  margin: 2.4em 0 1.6em;
+  font-size: 14px;
+}
+
+/* 术语强调与脚注系统 (Footnotes) */
+.chapter b,
+.chapter strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.fn-ref {
+  font-family: var(--sans);
+  font-size: 0.72em;
+  line-height: 0;
+  margin-left: 2px;
+  vertical-align: super;
+}
+
+.fn-ref a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0 2px;
+}
+
+.fn-ref a:hover {
+  text-decoration: underline;
+}
+
+.footnotes {
+  margin-top: 32px;
+  padding: 20px 24px 16px;
+  background: #fcfaf5;
+  border-top: 2px solid var(--navy);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #424852;
+}
+
+.footnotes-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin: 0 0 12px;
+}
+
+.footnotes ol {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.footnotes li {
+  margin-bottom: 0.7em;
+}
+
+.footnotes li:last-child {
+  margin-bottom: 0;
+}
+
+.footnotes li:target {
+  background: #f4efe6;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.fn-term {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.fn-back {
+  color: var(--accent);
+  text-decoration: none;
+  margin-left: 6px;
+  font-size: 12px;
+}
+
+.fn-back:hover {
+  text-decoration: underline;
+}
+
+/* 章节底部导航 */
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 13.5px;
+}
+
+.chapter-nav a {
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.chapter-nav a:hover {
+  color: var(--accent);
+}
+
+.chapter-nav .disabled {
+  color: #a6abb2;
+}
+
+.footer-note {
+  margin-top: 44px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 680px) {
+  body {
+    padding: 16px 10px 48px;
+    font-size: 16px;
+  }
+  .book {
+    padding: 32px 22px 44px;
+  }
+  .chapter-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm 18mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff;
+    color: #111111;
+    padding: 0;
+    margin: 0;
+    font-size: 11pt;
+    line-height: 1.85;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .book {
+    box-shadow: none;
+    border: none;
+    background: #ffffff;
+    padding: 0;
+    max-width: none;
+  }
+
+  /* 隐藏仅用于网页交互的导航元素 */
+  .topbar,
+  .chapter-nav,
+  .fn-back,
+  .chapter-card.upcoming {
+    display: none !important;
+  }
+
+  /* 避免标题孤悬页尾、避免段落出现孤行/寡行 */
+  h1,
+  h2,
+  h3,
+  .chapter-label,
+  .footnotes-title,
+  .toc-section-title {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* 避免关键块级元素、流程图、表格行、单条注释在跨页时被拦腰截断 */
+  blockquote,
+  .epigraph,
+  .preface,
+  .mirror-box,
+  .oath,
+  .flowchart-wrap,
+  .chapter-toc,
+  .chapter-card,
+  tr,
+  .footnotes li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* 长表格跨页时自动在下一页重复表头 */
+  thead {
+    display: table-header-group;
+  }
+
+  table {
+    font-size: 9.5pt;
+  }
+
+  /* 注释区强制另起一页 */
+  .footnotes {
+    break-before: page;
+    page-break-before: always;
+    margin-top: 0;
+    background: #ffffff;
+    border-top: 2px solid var(--navy);
+    border-bottom: none;
+    padding: 14px 0 0;
+  }
+
+  /* 可选手动分页辅助类（将来需要强行换页时加 class="page-break"） */
+  .page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

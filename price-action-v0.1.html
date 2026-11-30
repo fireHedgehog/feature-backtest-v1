@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>placeholder</title>
+  <title>股指期货日内价格行为交易手册 · V0.1（L0–L6）</title>
   <style>
     html {
       color: #1a1a1a;
@@ -167,10 +167,10 @@
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
-<style>body{max-width:920px;margin:48px auto;padding:0 28px;font-family:system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.85;color:#243246;background:#fff}h1{font-size:2em;line-height:1.3;color:#142c46}h2{margin-top:2.6em;padding-bottom:.35em;border-bottom:2px solid #d5e1e8;color:#173b55}h3{color:#176b72;margin-top:1.8em}table{width:100%;border-collapse:collapse;margin:1em 0 1.5em;font-size:.94em}th,td{padding:9px 12px;border:1px solid #dbe3e9;text-align:left;vertical-align:top}th{background:#183b55;color:white}tbody tr:nth-child(even){background:#f3f7f9}pre{background:#f1f5f8;border:1px solid #dbe3e9;padding:18px;overflow:auto;line-height:1.5}blockquote{border-left:4px solid #16757c;background:#f1f7f7;padding:10px 18px;margin:1em 0}#TOC{background:#f3f7f9;padding:18px 25px}a{color:#176b72} @media print{body{max-width:none;margin:0;font-size:11pt}tr,pre{break-inside:avoid}h2,h3{break-after:avoid}}</style></head>
+<style>body{max-width:920px;margin:48px auto;padding:0 28px;font-family:system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.85;color:#243246;background:#fff}h1{font-size:2em;line-height:1.3;color:#142c46}h2{margin-top:2.6em;padding-bottom:.35em;border-bottom:2px solid #d5e1e8;color:#173b55}h3{color:#176b72;margin-top:1.8em}h4{color:#183b55;margin-top:1.4em;margin-bottom:.5em}table{width:100%;border-collapse:collapse;margin:1em 0 1.5em;font-size:.94em}th,td{padding:9px 12px;border:1px solid #dbe3e9;text-align:left;vertical-align:top}th{background:#183b55;color:white}tbody tr:nth-child(even){background:#f3f7f9}pre{background:#f1f5f8;border:1px solid #dbe3e9;padding:18px;overflow:auto;line-height:1.5}blockquote{border-left:4px solid #16757c;background:#f1f7f7;padding:10px 18px;margin:1em 0}#TOC{background:#f3f7f9;padding:18px 25px}a{color:#176b72}.flowchart-wrap{background:#f8fbfc;border:1px solid #dbe3e9;border-radius:8px;padding:16px;margin:1.2em 0 1.6em;text-align:center}.mantra-box{background:#f3f7f9;border-left:4px solid #183b55;padding:14px 20px;margin:1.2em 0;border-radius:0 6px 6px 0}.mantra-box p{margin:.35em 0;font-weight:500;color:#142c46} @media print{body{max-width:none;margin:0;font-size:11pt}tr,pre,.flowchart-wrap{break-inside:avoid}h2,h3,h4{break-after:avoid}}</style></head>
 <body>
 <header id="title-block-header">
-<h1 class="title">������������������������������������������</h1>
+<h1 class="title">股指期货日内价格行为交易手册</h1>
 </header>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -178,9 +178,12 @@
 id="toc-股指期货日内价格行为交易手册">股指期货日内价格行为交易手册</a>
 <ul>
 <li><a href="#目录" id="toc-目录">目录</a></li>
-<li><a href="#l1l6-系统架构" id="toc-l1l6-系统架构">1. L1–L6
+<li><a href="#l0l6-系统架构" id="toc-l0l6-系统架构">1. L0–L6
 系统架构</a>
 <ul>
+<li><a href="#l0-behavioral-risk-control行为风险控制"
+id="toc-l0-behavioral-risk-control行为风险控制">L0 — Behavioral Risk
+Control｜行为风险控制</a></li>
 <li><a href="#l1-instrument-session品种与时段"
 id="toc-l1-instrument-session品种与时段">L1 — Instrument &amp;
 Session｜品种与时段</a></li>
@@ -239,15 +242,15 @@ id="toc-顺势入场收盘直接入场还是突破信号k">08｜顺势入场：�
 </ul>
 </nav>
 <h1 id="股指期货日内价格行为交易手册">股指期货日内价格行为交易手册</h1>
-<p><strong>Price Action Intraday Trading System · V0.1</strong></p>
-<p>研究版 | 2026-11-27 | 适用于模拟交易、历史回放及规则迭代</p>
+<p><strong>Price Action Intraday Trading System · V0.1（集成 L0 行为风控与 H1 决策时钟）</strong></p>
+<p>研究版 | 2026-12-01 | 适用于历史回放、模拟交易及规则迭代</p>
 <blockquote>
-<p>H4 提供位置，M15 提供证据，M5 提供执行信号。</p>
+<p>L0 管住行为权限，H4 提供地图，H1 提供交易假设，M15 提供结构证据，M5 提供执行信号。</p>
 </blockquote>
-<p>本系统不预测涨跌，而是筛选交易环境、识别市场状态、等待确认、控制风险，并验证扣除成本后的统计优势（Edge）。所有数值均为未经回测的初始研究参数，不是市场公认的最优规则，也不构成盈利保证。</p>
+<p>本系统不预测涨跌，而是先约束交易者自身的行为权限，再筛选交易环境、识别市场状态、等待确认、控制风险，并验证扣除成本后的统计优势（Edge）。所有数值均为未经回测的初始研究参数，不是市场公认的最优规则，也不构成盈利保证。</p>
 <h2 id="目录">目录</h2>
 <ol type="1">
-<li>L1–L6 系统架构</li>
+<li>L0–L6 系统架构（含 L0 行为风险控制与决策时钟）</li>
 <li>八个主观判断的量化定义</li>
 <li>止盈与退出规则</li>
 <li>流动性过滤器</li>
@@ -256,13 +259,13 @@ id="toc-顺势入场收盘直接入场还是突破信号k">08｜顺势入场：�
 <li>潜在缺陷与验证规范</li>
 <li>核心交易哲学与执行清单</li>
 </ol>
-<h2 id="l1l6-系统架构">1. L1–L6 系统架构</h2>
+<h2 id="l0l6-系统架构">1. L0–L6 系统架构</h2>
 <table>
 <colgroup>
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
-<col style="width: 25%" />
+<col style="width: 12%" />
+<col style="width: 24%" />
+<col style="width: 38%" />
+<col style="width: 26%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -274,45 +277,347 @@ id="toc-顺势入场收盘直接入场还是突破信号k">08｜顺势入场：�
 </thead>
 <tbody>
 <tr class="odd">
+<td><strong>L0</strong></td>
+<td><strong>Behavioral Risk Control</strong></td>
+<td><strong>当前是否拥有合法的决策与下单权限？</strong></td>
+<td><strong>授权 / 冷却 / 当日熔断</strong></td>
+</tr>
+<tr class="even">
 <td>L1</td>
 <td>Instrument &amp; Session</td>
 <td>什么市场、什么时间可以交易？</td>
 <td>允许 / 禁止</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>L2</td>
-<td>Market Regime</td>
-<td>市场处于什么状态？</td>
+<td>Market Regime &amp; Thesis</td>
+<td>H1 交易假设与 M15 市场状态是什么？</td>
 <td>趋势 / 箱体 / 未分类</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>L3</td>
 <td>Setup</td>
-<td>是否出现符合规则的机会？</td>
+<td>是否出现符合本小时假设的机会？</td>
 <td>候选交易</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>L4</td>
 <td>Execution</td>
 <td>如何入场、止损和止盈？</td>
 <td>可执行订单</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>L5</td>
 <td>Risk Management</td>
 <td>风险是否符合预算？</td>
 <td>风险审批</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>L6</td>
 <td>Review &amp; Statistics</td>
-<td>是否有净统计优势？</td>
-<td>保留 / 修改 / 淘汰</td>
+<td>执行是否合规？是否有净统计优势？</td>
+<td>评分 / 保留 / 修改 / 淘汰</td>
 </tr>
 </tbody>
 </table>
-<p>任何一层不满足条件，就不执行交易。L4 先规划订单，L5
-必须在实际下单之前审批风险。</p>
+<p>任何一层不满足条件，就不执行交易。<strong>L0 贯穿全流程</strong>：技术规则即使没有 Edge 也可以通过回测发现并淘汰；但如果交易者不断违反规则，你将无法区分是策略失效还是执行失效。L4 先规划订单，L5 必须在实际下单之前审批风险。</p>
+<h3 id="l0-behavioral-risk-control行为风险控制">L0 — Behavioral Risk Control｜行为风险控制</h3>
+<blockquote>
+<p>不要试图训练自己成为一个能够抵抗所有诱惑的人，而是设计一个即使意志力下降，也无法轻易违反规则的交易系统。</p>
+</blockquote>
+<h4>0.1 环境物理隔离（让正确行为容易，让违规行为麻烦）</h4>
+<table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>硬性设置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>图表布局</td>
+<td>固定 H4、H1、M15、M5 四个窗口</td>
+</tr>
+<tr class="even">
+<td>超短周期</td>
+<td>彻底删除 M1、Tick Chart、Seconds Chart 及其快捷按钮</td>
+</tr>
+<tr class="odd">
+<td>实时盈亏</td>
+<td>隐藏实时美元盈亏显示（仅保留必要风控监控）</td>
+</tr>
+<tr class="even">
+<td>危险快捷操作</td>
+<td>禁用一键下单、一键反手、一键加仓及快捷下单热键</td>
+</tr>
+<tr class="odd">
+<td>移动端</td>
+<td>交易时段禁止使用手机交易软件</td>
+</tr>
+<tr class="even">
+<td>提醒与保护</td>
+<td>开启 H1 / M5 收盘提醒、关键位置提醒，并使用 Bracket Order / OCO 自动挂止损止盈</td>
+</tr>
+</tbody>
+</table>
+<p>想看 M1 的冲动，往往不是因为需要更多信息，而是希望更快获得行动许可。若平台支持（如券商端/服务端风控），优先将单日最大亏损、盈利锁定、最大持仓、每日笔数与交易时段锁定交给软件强制执行（Auto Liquidation / Trading Lockout），不依赖盘中意志力。</p>
+<h4>0.2 决策时钟协议（Decision Clock Protocol）</h4>
+<ul>
+<li><strong>H1 是决策时钟，M5 是执行时钟</strong>：每个整点（H1 收盘后）统一完成 H4、H1、M15 解盘，确定接下来 60 分钟的唯一交易假设；未收盘的 M5 K 线不是系统认可的信号，盘中跳动无需盯盘。</li>
+<li><strong>每小时单一交易假设</strong>：整点确定为上升趋势（只回踩做多）、下降趋势（只反抽做空）或明确箱体（只边缘拒绝）；若突破未确认、结构冲突或无法解释，本小时直接进入 <code>NO TRADE</code>。</li>
+<li><strong>允许立即撤销，禁止盘中反手</strong>：若 10:00 建立的多头假设在 10:20 被破位证伪，立即撤销本小时剩余交易权限并空仓，绝不立即反手做空；等到下一次 H1 收盘再重新评估。</li>
+<li><strong>每小时最多一笔 &amp; 双重冷却</strong>：无论止损属于执行失效（Execution Failure）、Setup 失效还是趋势假设证伪（Thesis Failure），平仓后本小时均不再开新仓。重新获得开仓资格必须<strong>同时满足两个条件</strong>：① 等到下一个 H1 收盘；② 距离上一笔交易结束至少 15 分钟。</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>时间（ET 示例）</th>
+<th>允许的行为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10:00</td>
+<td>H1 收盘，完成 H4 / H1 / M15 解盘，确定本小时唯一交易假设</td>
+</tr>
+<tr class="even">
+<td>10:05 – 10:10</td>
+<td>仅在 M5 收盘瞬间检查信号，无信号则等待</td>
+</tr>
+<tr class="odd">
+<td>10:15</td>
+<td>M5 出现合格信号并收盘确认，提交一手条件单并成交</td>
+</tr>
+<tr class="even">
+<td>10:25</td>
+<td>触发止损（或止盈）平仓 → 记录结果，撤销剩余挂单，本小时锁定</td>
+</tr>
+<tr class="odd">
+<td>10:30 – 10:55</td>
+<td>禁止新开仓（即使出现完美 Pin Bar 也不交易）</td>
+</tr>
+<tr class="even">
+<td>11:00</td>
+<td>新 H1 收盘且距 10:25 已满 15 分钟 → 若未触发当日熔断，重新解盘授权</td>
+</tr>
+</tbody>
+</table>
+<h4>0.3 三层硬熔断机制（Hard Circuit Breaker）</h4>
+<p>所有熔断条件独立生效；<strong>整点 H1 刷新不能解除已触发的当日熔断</strong>。以 5,000 美元模拟/研究账户为例：</p>
+<table>
+<thead>
+<tr class="header">
+<th>熔断层级</th>
+<th>触发条件</th>
+<th>强制动作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>第一层：资金风险</strong></td>
+<td>单笔风险 &gt; 0.5%（$25）</td>
+<td>放弃该交易（不缩止损硬做）</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>单日亏损 ≥ 1%（$50）</td>
+<td><strong>结束当天交易</strong></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>单周亏损 ≥ 3%（$150）</td>
+<td>本周停止实盘</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>账户回撤 ≥ 5%（$250） / ≥ 10%（$500）</td>
+<td>警戒复盘 / 停止实盘并重新验证系统</td>
+</tr>
+<tr class="odd">
+<td><strong>第二层：频率与盈利</strong></td>
+<td>当天完成 3 笔交易，或连续 2 笔亏损</td>
+<td><strong>结束当天交易</strong></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>当日已实现盈利达到 +2R</td>
+<td>强制冷却（满足 ≥ 15 分钟且下一 H1 收盘）</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>当日已实现盈利达到 +3R，或达到 +2R 后回吐 1R</td>
+<td><strong>盈利熔断（Profit Lock），结束当天交易</strong></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>同一 Setup 止损 / 错过有效入场</td>
+<td>当天不重复交易同一结构 / 等待全新 Setup</td>
+</tr>
+<tr class="odd">
+<td><strong>第三层：行为违规</strong></td>
+<td>看 M1、M5 未收盘抢跑、追单、箱体中间下单、扩大止损、加仓、非时段交易、盘中反手</td>
+<td><strong>无论盈亏，立即当日停盘</strong></td>
+</tr>
+<tr class="even">
+<td></td>
+<td>触发熔断后仍继续下单</td>
+<td>停止实盘，退回模拟阶段重新训练</td>
+</tr>
+</tbody>
+</table>
+<p><strong>防赌场资金效应（House Money Effect）</strong>：每天开盘前冻结单笔风险预算（如固定 $25 与一手微型合约），当日盈利绝不转化为更大的仓位或更松的规则。<strong>违规盈利（Bad Win）在行为纪律上与违规亏损完全等价</strong>，甚至更危险，因为它会通过间歇性强化（Variable Reinforcement）奖励错误行为。</p>
+<h4>0.4 交易结束后的冷却与再授权流程</h4>
+<p>每次平仓（尤其是止损）后，禁止直接留在 M5 上寻找下一根 Pin Bar，必须按以下条件流程重新获得下单资格：</p>
+<div class="flowchart-wrap">
+<svg viewBox="0 0 760 560" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="交易结束后冷却与再授权条件流程图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#183b55" />
+    </marker>
+    <style>
+      .node-box { fill: #ffffff; stroke: #183b55; stroke-width: 1.6; rx: 8; ry: 8; }
+      .node-start { fill: #183b55; stroke: #183b55; stroke-width: 1.6; rx: 8; ry: 8; }
+      .node-warn { fill: #fff4f2; stroke: #b83b3b; stroke-width: 1.8; rx: 8; ry: 8; }
+      .node-ok { fill: #eef8f7; stroke: #16757c; stroke-width: 1.8; rx: 8; ry: 8; }
+      .node-decision { fill: #f3f7f9; stroke: #176b72; stroke-width: 1.8; }
+      .txt { font-family: system-ui, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #142c46; text-anchor: middle; font-weight: 600; }
+      .txt-sub { font-family: system-ui, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; font-size: 11.5px; fill: #4a5d70; text-anchor: middle; }
+      .txt-white { font-family: system-ui, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; font-size: 13.5px; fill: #ffffff; text-anchor: middle; font-weight: 600; }
+      .txt-warn { font-family: system-ui, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #9c2b2b; text-anchor: middle; font-weight: 700; }
+      .txt-ok { font-family: system-ui, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; font-size: 13.5px; fill: #125c62; text-anchor: middle; font-weight: 700; }
+      .edge { fill: none; stroke: #183b55; stroke-width: 1.6; marker-end: url(#arrow); }
+      .edge-lbl { font-family: system-ui, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #176b72; font-weight: 700; }
+    </style>
+  </defs>
+
+  <!-- Step 1: Trade Closed -->
+  <rect x="210" y="14" width="240" height="40" class="node-start" />
+  <text x="330" y="39" class="txt-white">交易止损 / 止盈平仓</text>
+
+  <!-- Step 2: Cancel & Log -->
+  <line x1="330" y1="54" x2="330" y2="82" class="edge" />
+  <rect x="170" y="84" width="320" height="44" class="node-box" />
+  <text x="330" y="103" class="txt">取消所有剩余挂单 &amp; 记录交易日志</text>
+  <text x="330" y="120" class="txt-sub">本小时剩余开仓权限立即撤销</text>
+
+  <!-- Decision 1: Circuit Breaker -->
+  <line x1="330" y1="128" x2="330" y2="156" class="edge" />
+  <polygon points="330,158 465,196 330,234 195,196" class="node-decision" />
+  <text x="330" y="193" class="txt">是否触发任一当日熔断？</text>
+  <text x="330" y="209" class="txt-sub">日亏1% / 3笔 / 连亏2 / +3R / 违规</text>
+
+  <!-- Yes -> End Day -->
+  <line x1="465" y1="196" x2="553" y2="196" class="edge" />
+  <text x="506" y="188" class="edge-lbl">是</text>
+  <rect x="555" y="170" width="185" height="52" class="node-warn" />
+  <text x="647" y="193" class="txt-warn">结束当天交易</text>
+  <text x="647" y="211" class="txt-sub">完成过程评分，禁止再开仓</text>
+
+  <!-- No -> Dual Cooldown -->
+  <line x1="330" y1="234" x2="330" y2="262" class="edge" />
+  <text x="345" y="252" class="edge-lbl">否</text>
+  <rect x="155" y="264" width="350" height="46" class="node-box" />
+  <text x="330" y="284" class="txt">强制双重冷却（需同时满足）</text>
+  <text x="330" y="302" class="txt-sub">① 等待下一根 H1 收盘　AND　② 距平仓已满 15 分钟</text>
+
+  <!-- Re-evaluate L1-L2 -->
+  <line x1="330" y1="310" x2="330" y2="338" class="edge" />
+  <rect x="145" y="340" width="370" height="46" class="node-box" />
+  <text x="330" y="360" class="txt">整点重新解盘：L1 环境 → H4 位置 → H1 假设 → M15 状态</text>
+  <text x="330" y="378" class="txt-sub">不延续旧执念；若结构冲突或无序，本小时保持 NO TRADE</text>
+
+  <!-- Decision 2: New Setup -->
+  <line x1="330" y1="386" x2="330" y2="414" class="edge" />
+  <polygon points="330,416 460,452 330,488 200,452" class="node-decision" />
+  <text x="330" y="449" class="txt">是否存在全新的合格 Setup？</text>
+  <text x="330" y="465" class="txt-sub">且非当日已止损的同一结构</text>
+
+  <!-- No -> Wait -->
+  <line x1="460" y1="452" x2="553" y2="452" class="edge" />
+  <text x="506" y="444" class="edge-lbl">否</text>
+  <rect x="555" y="428" width="185" height="48" class="node-box" />
+  <text x="647" y="449" class="txt">继续空仓等待</text>
+  <text x="647" y="466" class="txt-sub">等到下一次 H1 收盘再评估</text>
+
+  <!-- Yes -> M5 Confirm & Risk Check -->
+  <line x1="330" y1="488" x2="330" y2="512" class="edge" />
+  <text x="345" y="504" class="edge-lbl">是</text>
+  <rect x="140" y="514" width="380" height="38" class="node-ok" />
+  <text x="330" y="538" class="txt-ok">等待 M5 收盘确认 → L4/L5 重算风险 → 允许下单（一手）</text>
+</svg>
+</div>
+<h4>0.5 独立于盈亏的执行评分系统</h4>
+<table>
+<thead>
+<tr class="header">
+<th>交易分类</th>
+<th>遵守规则</th>
+<th>违反规则</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>盈利</strong></td>
+<td><strong>Good Win</strong>（合格交易）</td>
+<td><strong>Bad Win</strong>（不合格，高行为风险）</td>
+</tr>
+<tr class="even">
+<td><strong>亏损</strong></td>
+<td><strong>Good Loss</strong>（合格交易）</td>
+<td><strong>Bad Loss</strong>（不合格）</td>
+</tr>
+</tbody>
+</table>
+<p>每日收盘后先做过程评分（满分 100 分，每项 10 分），再看盈亏。<strong>全天无机会而空仓，只要全部适用规则均遵守，同样得 100 分</strong>：</p>
+<ol type="1">
+<li>只在允许的交易时段操作（10 分）</li>
+<li>没有打开 M1 / Tick 图（10 分）</li>
+<li>提前标记 H4 关键位置并按 H1 整点建立假设（10 分）</li>
+<li>正确识别 M15 市场状态，未盘中反手（10 分）</li>
+<li>只交易预定义 Setup，不追单、不在箱体中间下单（10 分）</li>
+<li>等待 M5 收盘确认（10 分）</li>
+<li>遵守固定一手与风险预算（10 分）</li>
+<li>遵守原始止损止盈，未扩大止损或主观提前止盈（10 分）</li>
+<li>严格执行双重冷却与三层熔断规则（10 分）</li>
+<li>完成交易日志与复盘记录（10 分）</li>
+</ol>
+<h4>0.6 常见心理陷阱自检与四阶段训练路径</h4>
+<p>日内交易面临高频即时反馈，易触发 <strong>FOMO（追单）、报复性交易（止损后急于翻本）、赌场资金效应（盈利后放大风险）、行动偏差（空仓焦虑）、控制错觉（切 M1 找信号）</strong> 与 <strong>间歇性强化（偶发违规暴赚）</strong>。下单前若出现“我想再做一笔 / 已经等了两个小时 / 这机会太明显了”等念头，立即执行一句自检：</p>
+<blockquote>
+<p><strong>如果我今天还没有任何交易，账户盈亏为零，我还会做这一笔吗？</strong></p>
+</blockquote>
+<p>允许自己存在情绪（懊恼、兴奋、想追单），情绪本身不构成违规；真正约束的是<strong>情绪绝不拥有下单权限</strong>。</p>
+<table>
+<thead>
+<tr class="header">
+<th>训练阶段</th>
+<th>内容</th>
+<th>晋级条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Phase 1</td>
+<td>历史回放（先完成首轮 100 笔记录）</td>
+<td>吃透全部 Setup、失效条件与日志分析流程</td>
+</tr>
+<tr class="even">
+<td>Phase 2</td>
+<td>实时模拟交易</td>
+<td>连续 20 个交易日无重大行为违规</td>
+</tr>
+<tr class="odd">
+<td>Phase 3</td>
+<td>一手微型合约实盘</td>
+<td>执行稳定，验证真实滑点与成交成本</td>
+</tr>
+<tr class="even">
+<td>Phase 4</td>
+<td>长期统计验证</td>
+<td>样本外扣除成本后净期望为正、回撤可接受</td>
+</tr>
+</tbody>
+</table>
 <h3 id="l1-instrument-session品种与时段">L1 — Instrument &amp;
 Session｜品种与时段</h3>
 <table>
@@ -380,22 +685,27 @@ Edge，而是减少变量。所有交易时段应按照交易所当地日历映�
 <tbody>
 <tr class="odd">
 <td>H4（4小时）</td>
-<td>标记历史关键位置</td>
+<td>Macro Structure：标记历史关键位置（提供地图）</td>
 <td>不直接发出买卖信号</td>
 </tr>
 <tr class="even">
-<td>M15（15分钟）</td>
-<td>判断关键位置的接受与拒绝</td>
-<td>不直接执行交易</td>
+<td>H1（1小时）</td>
+<td>Directional Thesis：决策时钟，整点建立本小时唯一交易假设</td>
+<td>盘中不反手推翻假设</td>
 </tr>
 <tr class="odd">
-<td>M5（5分钟）</td>
-<td>寻找价格行为及入场信号</td>
-<td>不独立定义整体状态</td>
+<td>M15（15分钟）</td>
+<td>Market Regime：判断关键位置的接受与拒绝（趋势 / 箱体）</td>
+<td>不直接执行交易</td>
 </tr>
 <tr class="even">
+<td>M5（5分钟）</td>
+<td>Execution：寻找符合交易假设的价格行为及入场信号</td>
+<td>无权独立产生假设或推翻大级别</td>
+</tr>
+<tr class="odd">
 <td>M1（1分钟）</td>
-<td>禁止使用</td>
+<td>禁止使用（从工作区彻底移除）</td>
 <td>不参与任何交易决策</td>
 </tr>
 </tbody>
@@ -1214,28 +1524,33 @@ Order 不保证按触发价成交。</p>
 </table>
 <p>成交量、点差仅用于判断交易条件，不用于判断方向。低波动不等于低流动性。</p>
 <h2 id="完整交易决策流程">5. 完整交易决策流程</h2>
-<pre class="text"><code>L1 品种、时段、流动性合格？
+<pre class="text"><code>L0 行为权限与熔断检查（未触发当日熔断、处于有效 H1 窗口、冷却已满）？
+  否 → NO TRADE（或当日停盘）
+  是 ↓
+L1 品种、时段、流动性合格？
   否 → NO TRADE
   是 ↓
-H4 标记关键位置
+H4 提前标记关键位置 → H1 整点收盘建立本小时唯一交易假设
   ↓
 L2 M15 观察接受与拒绝
-  ├─ 无序 / 未分类 → NO TRADE
+  ├─ 无序 / 冲突 / 未分类 → 本小时 NO TRADE
   ├─ 双向拒绝 / 箱体 → L3 等待箱体边缘
   └─ 突破接受 / 趋势 → L3 等待顺势回踩
                            ↓
-M5 价格拒绝或顺势结构恢复，已收盘？
-  否 → 继续等待
+M5 价格拒绝或顺势结构恢复，已收盘？（严禁查看 M1）
+  否 → 等待下一根 M5 收盘
   是 ↓
 L4 计算入场、止损、止盈
   ↓
-L5 风险与盈亏比合格？
+L5 风险与盈亏比合格（单笔 ≤ 0.5%、≥ 1.5R）？
   否 → NO TRADE
-  是 → 提交一手条件订单
+  是 → 提交一手条件订单（Bracket / OCO）
           ├─ 未触发 / 失效 → 取消
-          └─ 触发 → 执行预定退出规则
+          └─ 触发 → 执行预定退出规则 → 本小时权限锁定
                            ↓
-L6 记录、复盘、统计</code></pre>
+L0 双重冷却（下一 H1 收盘 且 距平仓 ≥ 15 分钟）+ 熔断检查
+                           ↓
+L6 记录日志、过程评分（100分制）、复盘统计</code></pre>
 <h2 id="v0.1-参数总表">6. V0.1 参数总表</h2>
 <table>
 <thead>
@@ -1246,12 +1561,44 @@ L6 记录、复盘、统计</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Context / Regime / Execution</td>
-<td>H4 / M15 / M5</td>
+<td>Context / Decision / Regime / Execution</td>
+<td>H4 / H1 / M15 / M5</td>
 </tr>
 <tr class="even">
-<td>M1 Access</td>
-<td>Disabled</td>
+<td>M1 / Tick / Seconds Chart</td>
+<td>Prohibited（物理移除）</td>
+</tr>
+<tr class="odd">
+<td>Thesis Refresh（决策时钟）</td>
+<td>每小时整点（H1 收盘后）</td>
+</tr>
+<tr class="even">
+<td>Maximum Entries Per Hour</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Maximum Daily Trades</td>
+<td>3（Minimum: 0）</td>
+</tr>
+<tr class="even">
+<td>Post-trade Cooldown（双重冷却）</td>
+<td>下一根 H1 收盘 且 距平仓 ≥ 15 分钟</td>
+</tr>
+<tr class="odd">
+<td>Intrahour Thesis Reversal</td>
+<td>Disabled（允许撤销，禁止反手）</td>
+</tr>
+<tr class="even">
+<td>Daily Profit Lock / Giveback</td>
+<td>+3R 停盘 / +2R 后回吐 1R 停盘</td>
+</tr>
+<tr class="odd">
+<td>Weekly Loss / Drawdown Lockout</td>
+<td>周亏 3% / 回撤 5% 警戒 / 10% 停盘</td>
+</tr>
+<tr class="even">
+<td>Rule Violation / Process Score Target</td>
+<td>任何违规当日停盘 / 每日过程目标 100 分</td>
 </tr>
 <tr class="odd">
 <td>H4 Lookback</td>
@@ -1418,33 +1765,43 @@ HL/LH
 再决定是否值得承担真实资金风险。不要根据单笔盈亏修改规则。</p>
 <h2 id="核心交易哲学与执行清单">8. 核心交易哲学与执行清单</h2>
 <ul>
+<li>L0：先把情绪与下单权限隔离，绝不让意志力替系统兜底。</li>
 <li>L1：只在合适的市场环境中交易。</li>
-<li>L2：让市场证明自己处于什么状态。</li>
+<li>L2：让市场在 H1 / M15 证明自己处于什么状态。</li>
 <li>L3：只在有价格位置优势的地方寻找机会。</li>
-<li>L4：等待确认，不抢跑，不追单。</li>
+<li>L4：等待 M5 确认，不抢跑，不追单。</li>
 <li>L5：先确定可以承担多少损失，再考虑盈利。</li>
-<li>L6：只相信可重复、扣除成本后的统计优势。</li>
+<li>L6：先看过程评分，再相信可重复、扣除成本后的统计优势。</li>
 </ul>
+<div class="mantra-box">
+<p>屏幕旁备忘：我不需要捕捉每一次价格运动；我只交易已经定义的机会。</p>
+<p>每小时最多一笔是权限，不是任务；市场证伪判断后，我没有立即证明自己正确的义务。</p>
+<p>错过行情不构成亏损；盈利不授予额外权限；亏损不产生回本义务；全天零交易也可以是 100 分的完美执行。</p>
+</div>
 <h3 id="下单前清单">下单前清单</h3>
 <ul class="task-list">
 <li><label><input
-type="checkbox" />品种、时段、点差、成交量、事件风险符合规定。</label></li>
-<li><label><input type="checkbox" />H4 关键位置已提前标记；M15
-已确认箱体或趋势。</label></li>
+type="checkbox" />L0 权限有效：未触发资金/次数/盈利/违规熔断，满足双重冷却，本小时尚未开仓。</label></li>
+<li><label><input
+type="checkbox" />自检通过：如果今天账户盈亏为零、尚未交易，我依然会做这一笔。</label></li>
+<li><label><input
+type="checkbox" />品种、时段、点差、成交量、事件风险符合 L1 规定。</label></li>
+<li><label><input type="checkbox" />H4 关键位置已提前标记；H1 整点假设与 M15
+箱体或趋势一致（未盘中反手）。</label></li>
 <li><label><input
 type="checkbox" />价格处于箱体边缘或合格的回踩区域。</label></li>
 <li><label><input type="checkbox" />M5 信号已经收盘；没有查看 M1
 或抢跑。</label></li>
 <li><label><input
-type="checkbox" />入场触发价、结构止损、止盈目标与有效期已确定。</label></li>
+type="checkbox" />入场触发价、结构止损、止盈目标与有效期已确定（Bracket / OCO）。</label></li>
 <li><label><input
 type="checkbox" />一手合约风险及当日累计风险符合预算；净成本可接受。</label></li>
 <li><label><input
-type="checkbox" />不加仓、不扩大止损、不追单；按时退出并记录结果。</label></li>
+type="checkbox" />不加仓、不扩大止损、不追单；按时退出并完成日志与过程评分。</label></li>
 </ul>
 <p><strong>结论：</strong>
-交易框架负责约束行为，交易策略负责创造收益，统计结果负责判断策略是否值得存在。纪律严格并不等于具有
+L0 行为风控负责保护你免受情绪失控，L1–L5 框架负责约束交易结构，L6 统计结果负责判断策略是否值得存在。纪律严格并不等于具有
 Edge；如果 Pin Bar 没有优势、箱体长期亏损或回踩入场太迟，淘汰对应
-Setup，而非推翻整个 L1–L6 框架。</p>
+Setup，而非推翻整个 L0–L6 框架。</p>
 </body>
 </html>

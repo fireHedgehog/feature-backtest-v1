@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 00 · 行为风险控制（L0）与决策频率约束 — 心灵日志</title>
+  <link rel="stylesheet" href="../assets/memoir.css" />
+</head>
+<body>
+  <main class="book">
+    <nav class="topbar" aria-label="顶部导航">
+      <a href="../index.html">← 返回总目录（TOC）</a>
+      <span>心灵日志 · Memoir of the Mind</span>
+    </nav>
+
+    <article class="chapter">
+      <div class="chapter-label">Chapter 00 · 制度宪章</div>
+      <h1 class="chapter-title">行为风险控制（L0）与决策频率约束</h1>
+      <div class="chapter-meta">2026 年 12 月 · 从日级别转向股指期货日内交易的认知架构</div>
+
+      <div class="epigraph">
+        技术规则即使没有 Edge，也可以通过回测发现并淘汰；但如果我在实盘中不断违反规则，那么我甚至无法分辨究竟是策略失效，还是执行失效。<br />
+        因此，本章记录的不是情绪宣泄，而是我为自身认知偏差设计的制度性约束——L0 Behavioral Risk Control 与 Decision Clock Protocol。
+      </div>
+
+      <p>
+        从日级别交易转向 NQ / MNQ 日内交易，本质上是进入了一个截然不同的反馈环境：价格反馈速度极快，未实现盈亏实时波动，每隔几分钟就会出现一次重新下注的诱因。行为金融学反复证明，在高频率、强随机性的即时反馈下，依赖临时意志力对抗本能是一种不可持续的策略。我的目标不是把自己训练成能够抵抗所有诱惑的人，而是设计一套即使意志力下降、也无法轻易违反规则的交易系统。
+      </p>
+
+      <nav class="chapter-toc" aria-label="本章小节目录">
+        <div class="chapter-toc-title">本章结构 · CHAPTER OUTLINE</div>
+        <ol>
+          <li><a href="#s1">识别日内交易的心理弱点</a></li>
+          <li><a href="#s2">环境物理隔离与 M5 决策时钟</a></li>
+          <li><a href="#s3">三层硬熔断机制（Hard Circuit Breaker）</a></li>
+          <li><a href="#s4">防止赌场资金效应（House Money Effect）</a></li>
+          <li><a href="#s5">防止报复性交易与回本效应（含流程图）</a></li>
+          <li><a href="#s6">独立于盈亏的执行评分系统</a></li>
+          <li><a href="#s7">理解高频下单冲动的行为学根源</a></li>
+          <li><a href="#s8">将硬熔断交给软件而非意志力</a></li>
+          <li><a href="#s9">四阶段训练路径：先执行，后盈利</a></li>
+          <li><a href="#s10">L0 — Behavioral Risk Control V0.1 参数表</a></li>
+          <li><a href="#s11">核心认知重定义</a></li>
+          <li><a href="#s12">决策频率约束与 H1 决策时钟（Protocol V0.2）</a></li>
+        </ol>
+      </nav>
+
+      <!-- 一 -->
+      <h2 class="section-title" id="s1">一、识别日内交易的心理弱点（Behavioral Biases）</h2>
+      <p>
+        在建立行为约束之前，我必须先对日内高频环境中最常触发的十种认知偏差进行分类与界定：
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>心理机制（Cognitive Bias）</th>
+            <th>典型表现</th>
+            <th>潜在后果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>FOMO，错失恐惧</td><td>看见大阳线，忍不住追进去</td><td>违反回踩规则</td></tr>
+          <tr><td>Revenge Trading，报复性交易</td><td>止损后立即寻找下一次机会</td><td>连续亏损</td></tr>
+          <tr><td>House Money Effect，赌场资金效应</td><td>认为今天赚的钱可以随便亏</td><td>回吐利润</td></tr>
+          <tr><td>Break-even Effect，回本效应</td><td>亏损后执着于当天回本</td><td>扩大风险</td></tr>
+          <tr><td>Action Bias，行动偏差</td><td>空仓时认为自己什么也没做</td><td>强行寻找信号</td></tr>
+          <tr><td>Illusion of Control，控制错觉</td><td>看更小周期，认为自己能掌握更多信息</td><td>陷入剥头皮</td></tr>
+          <tr><td>Loss Aversion，损失厌恶</td><td>不愿接受止损，认为价格会回来</td><td>扩大止损</td></tr>
+          <tr><td>Outcome Bias，结果偏差</td><td>违规交易赚钱，认为违规是正确的</td><td>强化错误行为</td></tr>
+          <tr><td>Recency Bias，近因偏差</td><td>连赢几笔后认为自己掌握了市场</td><td>过度自信</td></tr>
+          <tr><td>Variable Reinforcement，间歇性强化</td><td>偶尔违规获得巨额收益</td><td>形成反复下注的冲动</td></tr>
+        </tbody>
+      </table>
+      <p>
+        最后一种（<strong>Variable Reinforcement，间歇性强化</strong>）尤其危险。违规交易如果每次都亏钱，在行为学上反而很容易通过负反馈纠正；真正危险的是偶尔违反规则，却获得了一笔比正常交易大得多的利润。这种随机正反馈会强化违规路径，使下一次面对诱惑时更加难以克制。
+      </p>
+
+      <!-- 二 -->
+      <h2 class="section-title" id="s2">二、如何忍住不看一分钟图？（Physical Isolation &amp; Clock）</h2>
+      <p>
+        解决冲动查看超短周期的有效方案不是“克制”，而是从交易环境中彻底移除一分钟图。
+      </p>
+      <h3 class="subsection-title">2.1 物理隔离（Physical Isolation）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>项目</th>
+            <th>硬性设置</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>图表布局</td><td>固定 H4、M15、M5 三个窗口（加入决策时钟后固定为 H4、H1、M15、M5）</td></tr>
+          <tr><td>M1</td><td>从快捷周期中删除</td></tr>
+          <tr><td>Tick Chart</td><td>不使用</td></tr>
+          <tr><td>实时美元盈亏</td><td>隐藏</td></tr>
+          <tr><td>一键下单</td><td>关闭</td></tr>
+          <tr><td>快捷下单热键</td><td>关闭</td></tr>
+          <tr><td>手机交易软件</td><td>交易期间不使用</td></tr>
+          <tr><td>M5 收盘提醒</td><td>开启</td></tr>
+          <tr><td>关键位置价格提醒</td><td>开启</td></tr>
+          <tr><td>自动止损止盈</td><td>使用 Bracket Order / OCO</td></tr>
+        </tbody>
+      </table>
+      <p>
+        即便交易平台无法从底层禁止切换至一分钟图，我也必须通过固定工作区、删除快捷入口来提高违规操作的摩擦成本。制度设计的核心原则是：<strong>让正确行为变得容易，让错误行为变得麻烦。</strong>
+      </p>
+
+      <h3 class="subsection-title">2.2 只在决策时钟上作出决策</h3>
+      <p>
+        既然系统的 Execution Timeframe 是 M5，那么五分钟就是执行评估的最小时间单位。假设当前为美东时间（ET）10:02：
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>时间（ET）</th>
+            <th>允许的操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>10:00</td><td>评估上一根 M5 收盘</td></tr>
+          <tr><td>10:01</td><td>等待</td></tr>
+          <tr><td>10:02</td><td>等待</td></tr>
+          <tr><td>10:03</td><td>等待</td></tr>
+          <tr><td>10:04</td><td>等待</td></tr>
+          <tr><td>10:05</td><td>评估新的 M5 收盘</td></tr>
+        </tbody>
+      </table>
+      <p>
+        在没有持仓、没有有效条件订单时，五分钟之间没有必要盯着价格跳动；已经挂出的有效条件单、保护性止损和止盈可实时触发，不必等待收盘。必须建立一条清晰的认识：<strong>没有收盘的 M5 K 线，不是系统认可的入场信号。</strong>如果价格已经飞走，就让它飞走，错过的行情不属于策略亏损。
+      </p>
+
+      <!-- 三 -->
+      <h2 class="section-title" id="s3">三、建立硬熔断机制（Hard Circuit Breaker）</h2>
+      <p>
+        熔断不应只针对亏损，还应同时覆盖盈利、交易频率与行为违规。以下数值为针对 V0.1 研究框架设定的保守初始参数，而非经过统计验证的最优值。
+      </p>
+
+      <h3 class="subsection-title">3.1 第一层熔断：资金风险（Capital Risk）</h3>
+      <p>沿用 5,000 美元初始账户作为研究基准：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>熔断项目</th>
+            <th>规则</th>
+            <th>对应金额</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>单笔风险上限</td><td>0.5%</td><td>$25</td></tr>
+          <tr><td>单日亏损上限</td><td>1%</td><td>$50</td></tr>
+          <tr><td>单周亏损上限</td><td>3%</td><td>$150</td></tr>
+          <tr><td>账户回撤警戒线</td><td>5%</td><td>$250</td></tr>
+          <tr><td>账户回撤熔断线</td><td>10%</td><td>$500</td></tr>
+        </tbody>
+      </table>
+      <p>
+        触发单日熔断，结束当天交易；触发单周熔断，本周停止实盘；触发账户回撤熔断，停止实盘并重新验证整个系统。这些金额是风险预算上限，而非必须亏完才停止的额度，且需考虑期货滑点导致实际损失超出预期的可能。对于 5,000 美元账户，标准 NQ 风险尺度过大；即使是一手 MNQ，若结构性止损距离超过预算，也必须放弃交易。
+      </p>
+
+      <h3 class="subsection-title">3.2 第二层熔断：交易次数（Frequency Control）</h3>
+      <p>即使尚未触及最大亏损，也应通过频率约束防止过度交易：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>条件</th>
+            <th>强制动作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>当天完成 3 笔交易</td><td>停止交易</td></tr>
+          <tr><td>连续 2 笔亏损</td><td>停止交易</td></tr>
+          <tr><td>一笔止损</td><td>至少冷却 15 分钟</td></tr>
+          <tr><td>一笔止盈</td><td>至少冷却 15 分钟</td></tr>
+          <tr><td>错过有效入场</td><td>等待全新的 Setup</td></tr>
+          <tr><td>同一个 Setup 止损</td><td>当天不重复交易同一结构</td></tr>
+        </tbody>
+      </table>
+      <p>
+        限制每天最多三笔，并不是假设第四笔必然亏损，而是因为我当前构建的是一套低频、高选择性的日内系统。如果每天出现十几次机会，大概率意味着对 Setup 的定义过于宽松，或者已经开始主动制造交易机会。
+      </p>
+
+      <h3 class="subsection-title">3.3 第三层熔断：行为违规（Behavioral Violation）</h3>
+      <p>在训练阶段，行为熔断的重要性甚至高于资金熔断：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>违规行为</th>
+            <th>处罚</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>打开 M1 图寻找入场机会</td><td>当日停止交易</td></tr>
+          <tr><td>M5 未收盘提前入场</td><td>当日停止交易</td></tr>
+          <tr><td>追涨杀跌</td><td>当日停止交易</td></tr>
+          <tr><td>在箱体中间下单</td><td>当日停止交易</td></tr>
+          <tr><td>擅自扩大止损</td><td>当日停止交易</td></tr>
+          <tr><td>擅自增加合约数量</td><td>当日停止交易</td></tr>
+          <tr><td>非指定时段交易</td><td>当日停止交易</td></tr>
+          <tr><td>达到熔断后继续下单</td><td>停止实盘，重新进行模拟训练</td></tr>
+        </tbody>
+      </table>
+      <blockquote class="reflection">
+        <p>无论违规交易最终盈利还是亏损，都执行同样的处罚。违规盈利与违规亏损，在交易纪律的评价体系中必须完全等价；否则市场偶然给予的奖励，就会凌驾于自己制定的规则之上。</p>
+      </blockquote>
+
+      <!-- 四 -->
+      <h2 class="section-title" id="s4">四、如何防止盈利后的赌场资金效应？（House Money Effect）</h2>
+      <p>
+        <strong>House Money Effect（赌场资金效应）</strong>是指个体在获得盈利后，容易将这部分收益心理账户化为“不完全属于自己的钱”，从而显著提高风险偏好。假设上午盈利 200 美元，认知偏移通常表现为：
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>原来的理性基准</th>
+            <th>盈利后的认知偏移</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>每笔最多亏 25 美元</td><td>反正今天已经赚了 200</td></tr>
+          <tr><td>必须等待回踩确认</td><td>试一下也没关系</td></tr>
+          <tr><td>只做一手</td><td>今天可以尝试两手</td></tr>
+          <tr><td>没有机会就休息</td><td>用盈利博一下</td></tr>
+          <tr><td>保护本金</td><td>只要不亏本金就行</td></tr>
+        </tbody>
+      </table>
+      <p>
+        在财务经济学意义上，已实现盈利与原始本金完全同质——那 200 美元已经属于账户权益，不是市场借给我的筹码。
+      </p>
+
+      <h3 class="subsection-title">4.1 冻结每日风险预算</h3>
+      <p>每天开盘前计算风险预算，交易期间禁止因日内盈利而调高风险预算或合约数量：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>时间节点</th>
+            <th>账户权益</th>
+            <th>单笔最大风险</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>开盘前</td><td>$5,000</td><td>$25</td></tr>
+          <tr><td>第一笔盈利</td><td>$5,050</td><td>$25</td></tr>
+          <tr><td>第二笔盈利</td><td>$5,100</td><td>$25</td></tr>
+          <tr><td>第三笔盈利</td><td>$5,150</td><td>$25</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection-title">4.2 盈利熔断（Profit Lock）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>当日已实现收益</th>
+            <th>强制动作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>+1R</td><td>正常执行原规则</td></tr>
+          <tr><td>+2R</td><td>进入 15 分钟冷却期</td></tr>
+          <tr><td>+3R</td><td>结束当天交易</td></tr>
+          <tr><td>达到 +2R 后回吐 1R</td><td>结束当天交易</td></tr>
+        </tbody>
+      </table>
+      <p>
+        以 1R = $25 计算，盈利 $75 即结束当日交易。这并不意味着每日盈利 $75 是目标，也不意味着盈利上限必然改善长期数学期望（它甚至可能截断正收益分布的右尾，未来需要独立回测验证）。在学习阶段，它的行为学意义在于：<strong>训练自己在盈利、兴奋、主观自信达到峰值时主动停止交易</strong>——这种能力往往比亏损后停手更难习得。
+      </p>
+
+      <!-- 五 -->
+      <h2 class="section-title" id="s5">五、如何防止报复性交易和回本效应？（Revenge &amp; Break-even）</h2>
+      <p>
+        日内交易必须彻底摒弃“今天必须赚钱”的假设。市场并不知晓我的账户盈亏；第一笔交易的止损不会使第二笔交易的胜率自动上升。我的成本价、昨日亏损与账户回撤，都不是市场定价函数中的变量。
+      </p>
+
+      <h3 class="subsection-title">5.1 每一笔交易重新获得下单资格（止损后重置流程图）</h3>
+      <p>每次止损后，严禁直接留在 M5 上寻找新的 Pin Bar，必须按以下条件流程从头审查：</p>
+      <div class="flowchart-wrap">
+        <svg viewBox="0 0 740 650" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="交易止损后冷却与再授权流程图">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d3549" />
+            </marker>
+            <style>
+              .b { fill: #ffffff; stroke: #1d3549; stroke-width: 1.5; rx: 7; ry: 7; }
+              .b-dark { fill: #1d3549; stroke: #1d3549; stroke-width: 1.5; rx: 7; ry: 7; }
+              .b-stop { fill: #fdf2f2; stroke: #7c2d2d; stroke-width: 1.7; rx: 7; ry: 7; }
+              .b-ok { fill: #eef6f4; stroke: #1f6b5c; stroke-width: 1.7; rx: 7; ry: 7; }
+              .d { fill: #f4efe6; stroke: #1d3549; stroke-width: 1.6; }
+              .t { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #22252a; text-anchor: middle; font-weight: 600; }
+              .tw { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #ffffff; text-anchor: middle; font-weight: 600; }
+              .ts { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #7c2d2d; text-anchor: middle; font-weight: 700; }
+              .tok { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #1a5c4f; text-anchor: middle; font-weight: 700; }
+              .e { fill: none; stroke: #1d3549; stroke-width: 1.5; marker-end: url(#arr); }
+              .el { font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #7c2d2d; font-weight: 700; }
+            </style>
+          </defs>
+
+          <rect x="230" y="10" width="220" height="36" class="b-dark" />
+          <text x="340" y="33" class="tw">交易止损（Stop Loss）</text>
+
+          <line x1="340" y1="46" x2="340" y2="70" class="e" />
+          <rect x="200" y="72" width="280" height="36" class="b" />
+          <text x="340" y="95" class="t">取消剩余入场订单 → 记录交易结果</text>
+
+          <line x1="340" y1="108" x2="340" y2="132" class="e" />
+          <rect x="175" y="134" width="330" height="36" class="b" />
+          <text x="340" y="157" class="t">强制冷却（≥15分钟 且 等待下一次 H1 收盘）</text>
+
+          <line x1="340" y1="170" x2="340" y2="194" class="e" />
+          <polygon points="340,196 455,228 340,260 225,228" class="d" />
+          <text x="340" y="233" class="t">是否触发熔断？</text>
+
+          <line x1="455" y1="228" x2="543" y2="228" class="e" />
+          <text x="498" y="220" class="el">是</text>
+          <rect x="545" y="208" width="165" height="40" class="b-stop" />
+          <text x="627" y="233" class="ts">结束当天交易</text>
+
+          <line x1="340" y1="260" x2="340" y2="284" class="e" />
+          <text x="355" y="276" class="el">否</text>
+          <rect x="200" y="286" width="280" height="36" class="b" />
+          <text x="340" y="309" class="t">重新检查 L1 交易环境</text>
+
+          <line x1="340" y1="322" x2="340" y2="346" class="e" />
+          <rect x="200" y="348" width="280" height="36" class="b" />
+          <text x="340" y="371" class="t">重新检查 H4 关键位置 &amp; H1 交易假设</text>
+
+          <line x1="340" y1="384" x2="340" y2="408" class="e" />
+          <rect x="200" y="410" width="280" height="36" class="b" />
+          <text x="340" y="433" class="t">重新识别 M15 市场状态</text>
+
+          <line x1="340" y1="446" x2="340" y2="470" class="e" />
+          <polygon points="340,472 465,504 340,536 215,504" class="d" />
+          <text x="340" y="509" class="t">是否存在全新的 Setup？</text>
+
+          <line x1="465" y1="504" x2="543" y2="504" class="e" />
+          <text x="502" y="496" class="el">否</text>
+          <rect x="545" y="484" width="165" height="40" class="b" />
+          <text x="627" y="509" class="t">继续等待</text>
+
+          <line x1="340" y1="536" x2="340" y2="560" class="e" />
+          <text x="355" y="552" class="el">是</text>
+          <rect x="170" y="562" width="340" height="36" class="b" />
+          <text x="340" y="585" class="t">等待 M5 收盘确认 → 重新计算风险（L4/L5）</text>
+
+          <line x1="340" y1="598" x2="340" y2="612" class="e" />
+          <rect x="240" y="614" width="200" height="30" class="b-ok" />
+          <text x="340" y="634" class="tok">允许下单（一手）</text>
+        </svg>
+      </div>
+      <p>
+        我们不是用下一笔交易去修复上一笔交易，而是在寻找一个统计意义上全新的、独立的交易机会。
+      </p>
+
+      <h3 class="subsection-title">5.2 不设每日盈利任务</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>错误目标（结果导向 / 任务导向）</th>
+            <th>正确目标（过程导向 / 风险约束）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>今天必须赚 100 美元</td><td>今天执行 100% 的规则</td></tr>
+          <tr><td>今天至少做三笔</td><td>今天最多做三笔</td></tr>
+          <tr><td>必须把昨天亏的钱赚回来</td><td>昨天的亏损不影响今天的决策</td></tr>
+          <tr><td>不能浪费交易时间</td><td>没有 Setup 就不下单</td></tr>
+          <tr><td>今天不能亏钱</td><td>今天不能失控</td></tr>
+        </tbody>
+      </table>
+      <p>
+        必须严格区分<strong>「最多三笔」</strong>与<strong>「至少三笔」</strong>：前者是风险约束，后者是交易任务；交易任务会迫使我在没有信号时主动制造信号。
+      </p>
+
+      <!-- 六 -->
+      <h2 class="section-title" id="s6">六、建立独立于盈亏的评分系统（Process Scoring）</h2>
+      <p>
+        为了消除结果偏差（Outcome Bias），我将每笔交易按“盈亏结果 × 规则遵守”划分为四个象限：
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>结果 \ 纪律</th>
+            <th>遵守规则（Compliant）</th>
+            <th>违反规则（Non-compliant）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>盈利（Win）</strong></td><td><strong>Good Win</strong></td><td><strong>Bad Win</strong></td></tr>
+          <tr><td><strong>亏损（Loss）</strong></td><td><strong>Good Loss</strong></td><td><strong>Bad Loss</strong></td></tr>
+        </tbody>
+      </table>
+      <p>
+        Good Loss 是一笔合格交易，Bad Win 是一笔不合格交易。长期而言，Bad Win 的行为风险大于 Bad Loss，因为它对错误行为施加了正强化。每日收盘后，我首先进行 100 分制过程评分，而非统计当日盈亏：
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>检查项目</th>
+            <th>分值</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>只在允许的交易时段操作</td><td>10</td></tr>
+          <tr><td>没有打开 M1 图</td><td>10</td></tr>
+          <tr><td>提前标记 H4 关键位置</td><td>10</td></tr>
+          <tr><td>正确识别 M15 市场状态</td><td>10</td></tr>
+          <tr><td>只交易预定义 Setup</td><td>10</td></tr>
+          <tr><td>等待 M5 收盘确认</td><td>10</td></tr>
+          <tr><td>遵守固定一手规则</td><td>10</td></tr>
+          <tr><td>遵守原始止损止盈</td><td>10</td></tr>
+          <tr><td>遵守冷却及熔断规则</td><td>10</td></tr>
+          <tr><td>完成交易日志</td><td>10</td></tr>
+          <tr><td><strong>总分</strong></td><td><strong>100</strong></td></tr>
+        </tbody>
+      </table>
+      <p>
+        无机会而全天空仓，只要全部适用规则均被遵守，同样得 100 分。一个亏损 $50、执行 100 分的交易日，比盈利 $200、执行 60 分的交易日更符合当前训练目标。当然，长期而言策略仍须具备正数学期望，过程评分不能替代盈利能力验证。
+      </p>
+
+      <!-- 七 -->
+      <h2 class="section-title" id="s7">七、理解为什么会忍不住想交易（Intermittent Reward）</h2>
+      <p>
+        日内交易的特殊之处在于高频即时反馈：每一次下单带来期待，每一次价格跳动带来兴奋或焦虑，每一次盈利强化下一次下单冲动。这种不确定性刺激与心理学中的间歇性奖励机制高度相似，极易让人从“交易价格结构”滑向“交易自身情绪”。
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>内在感受（Surface Thought）</th>
+            <th>可能的真实动机（Underlying Mechanism）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>我想再做一笔</td><td>想继续获得刺激</td></tr>
+          <tr><td>今天状态特别好</td><td>盈利后的过度自信</td></tr>
+          <tr><td>这个机会太明显了</td><td>正在为违规寻找理由</td></tr>
+          <tr><td>我就看一眼一分钟图</td><td>希望获得额外交易信号</td></tr>
+          <tr><td>今天必须回本</td><td>无法接受已实现损失</td></tr>
+          <tr><td>反正是今天赚的钱</td><td>赌场资金效应</td></tr>
+          <tr><td>今天行情这么大，不做可惜</td><td>错失恐惧（FOMO）</td></tr>
+          <tr><td>我已经等了两个小时</td><td>沉没成本偏差，希望等待获得回报</td></tr>
+        </tbody>
+      </table>
+      <blockquote class="reflection">
+        <p>核心自检问题：如果我今天还没有任何交易，账户盈亏为零，我还会做这一笔吗？</p>
+      </blockquote>
+      <p>这个问题用于剥离历史盈亏路径依赖，检验当前决策是否独立。</p>
+
+      <!-- 八 -->
+      <h2 class="section-title" id="s8">八、将硬熔断交给软件，而不是自己（Enforcement Hierarchy）</h2>
+      <p>写在纸上的纪律与系统强制执行的硬熔断属于不同层级的控制机制：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>控制等级</th>
+            <th>实现方式</th>
+            <th>约束强度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Level 1</td><td>记住规则</td><td>弱</td></tr>
+          <tr><td>Level 2</td><td>下单前填写检查表</td><td>较弱</td></tr>
+          <tr><td>Level 3</td><td>软件弹出风险警告</td><td>中等</td></tr>
+          <tr><td>Level 4</td><td>平台自动禁止新开仓</td><td>强</td></tr>
+          <tr><td>Level 5</td><td>券商端风险限制及账户锁定</td><td>最强</td></tr>
+        </tbody>
+      </table>
+      <p>未来评估期货交易软件与券商时，除手续费、行情与保证金外，必须核查以下服务端风控能力：</p>
+      <ul class="clean-list">
+        <li><strong>Daily Loss Limit</strong>：单日最大亏损限制</li>
+        <li><strong>Daily Profit Limit</strong>：单日盈利锁定</li>
+        <li><strong>Maximum Position Size</strong>：最大合约数量限制</li>
+        <li><strong>Maximum Daily Trades</strong>：每日交易次数限制</li>
+        <li><strong>Trading Hours Restriction</strong>：允许交易的时间窗口</li>
+        <li><strong>Auto Liquidation</strong>：触发风险阈值后的自动平仓</li>
+        <li><strong>Trading Lockout</strong>：熔断后禁止重新开仓且当日不可自行解除</li>
+        <li><strong>Server-side Bracket Orders</strong>：服务端保护性止损止盈</li>
+      </ul>
+
+      <!-- 九 -->
+      <h2 class="section-title" id="s9">九、第一阶段：先训练执行能力，再训练盈利能力</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>阶段（Phase）</th>
+            <th>训练内容</th>
+            <th>通过条件</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Phase 1</td><td>历史回放</td><td>理解全部 Setup 及失效条件</td></tr>
+          <tr><td>Phase 2</td><td>实时模拟交易</td><td>连续 20 个交易日无重大违规</td></tr>
+          <tr><td>Phase 3</td><td>一手微型合约实盘</td><td>保持执行稳定，验证真实成交成本</td></tr>
+          <tr><td>Phase 4</td><td>长期统计验证</td><td>样本外净期望为正、回撤可接受</td></tr>
+        </tbody>
+      </table>
+      <p>
+        不能因为模拟盈利就跳过行为训练，模拟亏损与真实资金亏损诱发的心理反应存在显著差异。若实盘阶段出现连续违规，应退回模拟阶段而非用真实资金练习自控；若在设置限制后仍反复解除限制、追损或加仓，则属于行为失控信号，应当暂停实盘，而非继续寻找新的技术指标。
+      </p>
+
+      <!-- 十 -->
+      <h2 class="section-title" id="s10">十、L0 — Behavioral Risk Control V0.1 参数总表</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Rule</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>M1 Access</td><td>Disabled</td></tr>
+          <tr><td>Tick Chart</td><td>Disabled</td></tr>
+          <tr><td>One-click Trading</td><td>Disabled</td></tr>
+          <tr><td>Live P&amp;L Display</td><td>Hidden</td></tr>
+          <tr><td>Maximum Position</td><td>1 Micro Contract</td></tr>
+          <tr><td>Maximum Daily Trades</td><td>3</td></tr>
+          <tr><td>Maximum Consecutive Losses</td><td>2</td></tr>
+          <tr><td>Post-trade Cooldown</td><td>15 Minutes</td></tr>
+          <tr><td>Maximum Risk per Trade</td><td>0.5%</td></tr>
+          <tr><td>Daily Loss Limit</td><td>1%</td></tr>
+          <tr><td>Weekly Loss Limit</td><td>3%</td></tr>
+          <tr><td>Drawdown Warning</td><td>5%</td></tr>
+          <tr><td>Drawdown Lockout</td><td>10%</td></tr>
+          <tr><td>Daily Profit Lock</td><td>+3R</td></tr>
+          <tr><td>Intraday Profit Giveback</td><td>1R after +2R</td></tr>
+          <tr><td>Intraday Risk Increase</td><td>Disabled</td></tr>
+          <tr><td>Revenge Trading</td><td>Disabled</td></tr>
+          <tr><td>Re-entry on Same Setup</td><td>Disabled</td></tr>
+          <tr><td>Rule Violation</td><td>Immediate Daily Lockout</td></tr>
+          <tr><td>Daily Profit Target</td><td>None</td></tr>
+          <tr><td>Minimum Daily Trades</td><td>0</td></tr>
+          <tr><td>Process Score Target</td><td>100%</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 十一 -->
+      <h2 class="section-title" id="s11">十一、核心认知重定义（Cognitive Reframing）</h2>
+      <ul class="clean-list">
+        <li><strong>等待不是没有工作</strong>：等待本身就是交易流程的组成部分。</li>
+        <li><strong>空仓不是错过机会</strong>：只有符合系统定义的 Setup 才属于我的机会集合。</li>
+        <li><strong>止损不是失败</strong>：它是参与一次概率分布事件所支付的必要成本。</li>
+        <li><strong>盈利不是获得更多下注权限</strong>：市场的随机正反馈不能修改既定规则。</li>
+        <li><strong>停止交易不是认输</strong>：停止交易本身是一个完整的风险管理决策。</li>
+      </ul>
+      <p>
+        在日级别交易中，我已经能够接受空仓等待数日、主动放弃反弹第一根阳线。现在需要做的，是将这种时间尺度上的耐心迁移到五分钟框架，而非因周期缩短就产生持续行动的错觉。建立 L0–L6 系统的目的，不是让我每五分钟都去参加一场自控力考试，而是从结构上减少需要动用自控力的次数。
+      </p>
+
+      <!-- 十二 -->
+      <h2 class="section-title" id="s12">十二、决策频率约束（Decision Frequency Constraint）与 H1 决策时钟</h2>
+      <p>
+        进一步审视原 L0–L6 框架后，我发现一个结构性漏洞：系统规定了“什么情况下可以交易”，却没有充分限制“单位时间内可以作出多少次交易决策”。只要持续盯盘，人脑就会不断重新解释局部高低点，直到构造出支持下单的叙事。因此，我引入 <strong>H1 决策时钟（Decision Clock Protocol V0.2）</strong>来封堵该漏洞。
+      </p>
+
+      <h3 class="subsection-title">12.1 四个时间级别的职责划分</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>时间级别</th>
+            <th>职责（Role）</th>
+            <th>核心问题</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>H4</td><td>Macro Structure</td><td>当前处于什么大级别价格区域？</td></tr>
+          <tr><td>H1</td><td>Directional Thesis</td><td>接下来一个小时，我的交易假设是什么？</td></tr>
+          <tr><td>M15</td><td>Market Regime</td><td>市场正在接受还是拒绝关键位置？是趋势还是箱体？</td></tr>
+          <tr><td>M5</td><td>Execution</td><td>是否出现符合交易假设的入场动作？</td></tr>
+          <tr><td>M1</td><td>Prohibited</td><td>不允许查看，不参与任何决策</td></tr>
+        </tbody>
+      </table>
+      <p>
+        H4 提供地图，H1 提供交易假设，M15 提供结构证据，M5 提供执行信号。M5 无权独立产生交易假设，更无权推翻大级别分析。
+      </p>
+
+      <h3 class="subsection-title">12.2 每小时一次交易权限与双重冷却</h3>
+      <p>以美东时间（ET）为例，将分析与开仓权限绑定到整点 H1 边界：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>时间（ET）</th>
+            <th>行为规范</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>10:00</td><td>H1 收 K，完成 H4、H1、M15 解盘</td></tr>
+          <tr><td>10:05</td><td>没有信号，等待</td></tr>
+          <tr><td>10:10</td><td>没有信号，等待</td></tr>
+          <tr><td>10:15</td><td>M5 出现合格信号，入场一手</td></tr>
+          <tr><td>10:25</td><td>止损，交易假设被证伪或本次执行失败</td></tr>
+          <tr><td>10:30</td><td>禁止重新开仓</td></tr>
+          <tr><td>10:45</td><td>即使出现漂亮的 Pin Bar，也不交易</td></tr>
+          <tr><td>11:00</td><td>新的 H1 收 K，重新解盘</td></tr>
+          <tr><td>11:05 以后</td><td>如果存在新的合格机会，可以交易</td></tr>
+        </tbody>
+      </table>
+      <p>
+        为避免在 10:55 止损、11:00 仅间隔 5 分钟就重新开仓，实行<strong>双重冷却约束</strong>：① 必须等待下一个 H1 收盘；② 距离上一笔交易结束至少 15 分钟。两个条件同时满足，才恢复开仓资格。小时边界刷新的是分析权限，而非无条件刷新下单权限。
+      </p>
+
+      <h3 class="subsection-title">12.3 每小时只允许一个交易假设（禁止盘中反手）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>H1 / M15 解盘结果</th>
+            <th>本小时允许的行为</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>上升趋势成立</td><td>只允许回踩做多</td></tr>
+          <tr><td>下降趋势成立</td><td>只允许反抽做空</td></tr>
+          <tr><td>明确箱体成立</td><td>只允许边缘拒绝交易</td></tr>
+          <tr><td>突破尚未确认</td><td>等待，不交易</td></tr>
+          <tr><td>大级别结构冲突</td><td>不交易</td></tr>
+          <tr><td>无法解释当前结构</td><td>不交易</td></tr>
+        </tbody>
+      </table>
+      <p>
+        若 10:00 确认上升趋势，10:20 市场突然向下破位，原假设失效，本小时直接转入 <code>NO TRADE</code> 状态，等到下一次 H1 收盘再重新评估。原则是：<strong>允许立即撤销旧假设，但不允许立即建立相反的新假设。</strong>
+      </p>
+
+      <h3 class="subsection-title">12.4 区分交易止损与交易假设证伪</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>失效级别（Failure Level）</th>
+            <th>含义</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Execution Failure</td><td>M5 入场结构失效</td></tr>
+          <tr><td>Setup Failure</td><td>本次回踩交易逻辑失效</td></tr>
+          <tr><td>Thesis Failure</td><td>H1 / M15 的整体趋势假设被证伪</td></tr>
+        </tbody>
+      </table>
+      <p>
+        一次 M5 止损未必代表整个 H1 趋势终结；但在行为风险控制下，无论属于上述哪一种失效，本小时均自动失去再次开仓资格。这是主动的行为约束，而非技术分析必然要求。
+      </p>
+
+      <h3 class="subsection-title">12.5 彻底移除超短周期与危险入口</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>软件设置</th>
+            <th>要求</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>M1 Chart / M1 快捷周期</td><td>删除</td></tr>
+          <tr><td>Tick Chart / Seconds Chart</td><td>删除</td></tr>
+          <tr><td>一键反手 / 一键加仓</td><td>禁用</td></tr>
+          <tr><td>实时美元盈亏</td><td>隐藏，保留必要风控监控</td></tr>
+          <tr><td>M5 / H1 收盘提醒</td><td>开启</td></tr>
+          <tr><td>自动止损止盈</td><td>开启</td></tr>
+        </tbody>
+      </table>
+      <p>
+        想看 M1 的冲动本质上是寻求更快的行动许可：M5 无信号便切 M1，M1 无信号便切 Tick，只要允许不断降维，市场几乎总能提供可被事后合理化的形态。
+      </p>
+
+      <h3 class="subsection-title">12.6 行为约束的收益与代价权衡（Trade-offs）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>约束条件</th>
+            <th>行为学收益</th>
+            <th>策略层面代价</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>每小时最多一笔</td><td>防止过度交易</td><td>可能错过第二个有效机会</td></tr>
+          <tr><td>等待 H1 收盘</td><td>减少频繁改变观点</td><td>可能延迟识别趋势转换</td></tr>
+          <tr><td>禁止 M1</td><td>减少噪音和冲动</td><td>放弃更精细的入场位置</td></tr>
+          <tr><td>必须等待 M5 收盘</td><td>减少抢跑</td><td>入场价格可能变差</td></tr>
+          <tr><td>止损后强制休息</td><td>防止报复性交易</td><td>可能错过结构恢复</td></tr>
+          <tr><td>大级别无法确认就空仓</td><td>减少主观交易</td><td>交易频率显著下降</td></tr>
+        </tbody>
+      </table>
+      <p>
+        初期的首要目标不是最大化理论收益，而是建立一套能够长期一致执行的低方差流程。若未来大样本统计证明某项限制显著损害净期望，可在非交易时间修订参数，但严禁盘中临时破例。
+      </p>
+
+      <h3 class="subsection-title">12.7 Decision Clock Protocol V0.2 参数总表</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Rule</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Context Timeframe</td><td>H4</td></tr>
+          <tr><td>Decision Timeframe</td><td>H1</td></tr>
+          <tr><td>Market Structure</td><td>M15</td></tr>
+          <tr><td>Execution Timeframe</td><td>M5</td></tr>
+          <tr><td>Minimum Chart Timeframe</td><td>M5</td></tr>
+          <tr><td>M1 Access</td><td>Prohibited</td></tr>
+          <tr><td>Thesis Refresh</td><td>每个整点，H1 收盘后</td></tr>
+          <tr><td>Maximum Entries Per Hour</td><td>1</td></tr>
+          <tr><td>Maximum Daily Trades</td><td>3</td></tr>
+          <tr><td>Maximum Position</td><td>1 Micro Contract</td></tr>
+          <tr><td>Entry Confirmation</td><td>必须等待 M5 收盘</td></tr>
+          <tr><td>Post-trade Cooldown</td><td>至少 15 分钟且等待下一次 H1 收盘</td></tr>
+          <tr><td>Intrahour Thesis Reversal</td><td>禁止</td></tr>
+          <tr><td>Thesis Invalidation</td><td>立即撤销本小时剩余交易权限</td></tr>
+          <tr><td>Stop Loss Execution</td><td>实时执行</td></tr>
+          <tr><td>Overnight Position</td><td>禁止</td></tr>
+          <tr><td>Minimum Daily Trades</td><td>0</td></tr>
+          <tr><td>Intraday Rule Modification</td><td>禁止</td></tr>
+        </tbody>
+      </table>
+      <p>
+        所有熔断条件独立生效，整点 H1 刷新不能解除已触发的当日熔断。
+      </p>
+
+      <h3 class="subsection-title">12.8 区分情绪与行为权限</h3>
+      <p>
+        自律不应演变为自我压迫。追涨冲动、踏空懊恼、止损后的烦躁与盈利后的兴奋都是正常情绪反应，情绪本身不构成违规；唯一需要隔离的是<strong>情绪是否获得了下单权限</strong>。无论当下心理状态如何波动，系统的执行权限不得发生任何偏移。
+      </p>
+
+      <div class="oath">
+        <p>我不需要捕捉每一次价格运动；我只交易已经定义的机会。</p>
+        <p>每小时最多一笔，是权限，不是任务。</p>
+        <p>市场证伪我的判断后，我没有立即证明自己正确的义务。</p>
+        <p>错过行情不构成亏损；盈利不授予额外的交易权限；亏损不产生必须回本的义务。</p>
+        <p>全天零交易，也可以是完美的执行。</p>
+      </div>
+
+      <p>
+        真正的交易自由，不是想什么时候下单就什么时候下单，而是即使市场一直在运动，我也可以依据既定框架，冷静地选择不参与。
+      </p>
+
+      <div class="divider">· · ·</div>
+    </article>
+
+    <nav class="chapter-nav" aria-label="章节导航">
+      <a href="../index.html">← 封面与总目录</a>
+      <a href="../index.html">总目录</a>
+      <a href="chapter-01.html">下一章：Chapter 01 →</a>
+    </nav>
+  </main>
+</body>
+</html>
