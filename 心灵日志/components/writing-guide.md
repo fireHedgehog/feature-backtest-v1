@@ -12,6 +12,7 @@
 - `心灵日志/chapters/chapter-00.html`：第 0 章（学术规则与 L0 制度宪章）
 - `心灵日志/chapters/chapter-01.html`、`chapter-02.html` …：独立自我剖析章节
 - `心灵日志/chapters/_template.html`：新章节 HTML 模板
+- `心灵日志/components/memoir-method.md`：写作方法与头脑风暴指南（事实 / 记忆 / 推测 / 未知四分法与留白原则）
 
 ## 添加新章节时的标准动作
 当有新的草稿需要整理为新章节（如 `Chapter 02`）时：
