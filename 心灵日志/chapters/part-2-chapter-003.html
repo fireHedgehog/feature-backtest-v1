@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 04 · 我也不相信那个平静的自己 — 心灵日志</title>
+  <link rel="stylesheet" href="../assets/memoir.css" />
+</head>
+
+<body>
+  <main class="book">
+    <nav class="topbar" aria-label="顶部导航">
+      <a href="../index.html">← 返回总目录（TOC）</a>
+      <span>心灵日志 · Memoir of the Mind</span>
+    </nav>
+
+    <article class="chapter">
+      <div class="chapter-label">第二卷 · 自我解剖 / Chapter 04</div>
+      <h1 class="chapter-title">我也不相信那个平静的自己</h1>
+      <div class="chapter-meta">2026 年 12 月 · 初稿</div>
+
+      <blockquote class="reflection">
+        <p>平静也是一种主观体验，它并不具有认识论上的特权。</p>
+      </blockquote>
+
+      <p>
+        我很怀念某些交易日。
+      </p>
+
+      <p>
+        那些日子里，我可以很舒服地坐在电脑前，看着价格变化，三个小时不下一单。我甚至不需要提醒自己遵守纪律，因为我根本没有那种迫切想要交易的欲望。
+      </p>
+
+      <p>
+        我曾经试图寻找这种状态，甚至迷恋这种状态。
+      </p>
+
+      <p>
+        但我突然想起来，我也曾经在自认为无比平静、无比清醒的状态下，亏过很多钱。
+      </p>
+
+      <p>
+        <b>我凭什么相信那个平静的自己？</b>
+      </p>
+
+      <p>
+        难道因为他不再焦虑，不再冲动，不再急于证明什么，他就拥有了正确判断市场的能力？
+      </p>
+
+      <p>
+        我已经不再相信那个歇斯底里的自己了，却差一点开始迷信那个进入禅定的自己。我只是换了一个崇拜的对象，而那个对象依然是我自己。
+      </p>
+
+      <div class="divider">· · ·</div>
+
+      <p>
+        回到我最熟悉的软件工程视角，这其实是一个再清晰不过的系统设计问题。
+      </p>
+
+      <p>
+        一个高可靠性的系统，绝不会因为操作员今天精神饱满、经验丰富、注意力高度集中，就取消熔断机制、权限限制与故障隔离。系统的可靠性，恰恰体现在它不依赖操作员始终处于最佳状态——也就是工程上所说的<b>鲁棒性（Robustness）</b>、<b>失效安全（Fail-safe）</b>与<b>纵深防御（Defense in Depth）</b><sup class="fn-ref"><a href="#fn-1" id="fnref-1">[1]</a></sup>。
+      </p>
+
+      <p>
+        如果我的交易系统必须依赖我处于某种特定的心理状态才能安全运行，那么<b>我的心理状态，就是这个系统的单点故障（Single Point of Failure）</b><sup class="fn-ref"><a href="#fn-2" id="fnref-2">[2]</a></sup>。
+      </p>
+
+      <p>
+        而且，我必须把三件经常被混为一谈的事拆开来看：
+      </p>
+
+      <ul class="clean-list">
+        <li><b>心理上的平静</b>，不等于<b>认知上的正确</b>——一个人完全可以心平气和地犯下一个巨大的错误，没有任何焦虑、没有任何冲动，甚至没有任何内心冲突。</li>
+        <li><b>主观上的清醒</b>，不等于<b>客观上的安全</b>——再冷静的止损计划，在极端跳空或流动性真空下也可能无法按预期成交。</li>
+        <li><b>偶尔表现出来的自控能力</b>，不等于<b>可以稳定复现的自控能力</b>。</li>
+      </ul>
+
+      <p>
+        我无法保证明天醒来时，我会成为一个怎样的人。但规则不应该在乎今天坐在电脑前的是一个怎样的人。它应该同样约束那个暴躁的我，那个平静的我，那个刚刚经历失败的我，以及那个刚刚获得巨大成功、对自己充满信心的我。
+      </p>
+
+      <blockquote class="reflection">
+        <p>好的状态是奖赏，不是底座。<br />我不能把自己的安全，寄托在自己偶尔能够成为的那个人身上。</p>
+      </blockquote>
+
+      <div class="divider">· · ·</div>
+
+      <section class="footnotes" aria-label="概念注释">
+        <div class="footnotes-title">注释 · Notes &amp; Concepts</div>
+        <ol>
+          <li id="fn-1">
+            <span class="fn-term">鲁棒性（Robustness）、失效安全（Fail-safe）与纵深防御（Defense in Depth）</span>：软件与系统工程的核心可靠性原则。鲁棒性指系统在异常输入或环境扰动下仍能维持基本功能；失效安全指当某个组件失效时，系统自动退回至安全状态（如触发熔断后强制停盘）；纵深防御则指不依赖单一防线，而是通过多层独立机制（物理隔离、时间锁、资金上限、券商端锁定）共同兜底。<a class="fn-back" href="#fnref-1" title="返回正文">↩</a>
+          </li>
+          <li id="fn-2">
+            <span class="fn-term">单点故障（Single Point of Failure, SPOF）</span>：系统架构术语，指系统中一旦失效就会导致整体崩溃的单一组件。在交易系统中，如果风控只存在于交易者的主观情绪或临时自控力中，那么“今天的心理状态”便构成了最脆弱的单点故障。<a class="fn-back" href="#fnref-2" title="返回正文">↩</a>
+          </li>
+        </ol>
+      </section>
+    </article>
+
+    <nav class="chapter-nav" aria-label="章节导航">
+      <a href="part-2-chapter-002.html">← 上一章：Chapter 03（昂贵的经验）</a>
+      <a href="../index.html">总目录</a>
+      <a href="part-2-chapter-004.html">下一章：Chapter 05 →</a>
+    </nav>
+  </main>
+</body>
+
+</html>
